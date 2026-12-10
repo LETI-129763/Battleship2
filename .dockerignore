@@ -1,0 +1,12 @@
+.git
+.idea
+.agents
+.codex
+target
+docs
+htmlReport
+CodeMetrics
+qodana
+.env
+*.env
+leaderboard.csv
