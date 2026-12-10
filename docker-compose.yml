@@ -1,5 +1,6 @@
 services:
   battleship-opponent:
+    image: battleship-game:latest
     build: .
     ports:
       - "8080:8080"

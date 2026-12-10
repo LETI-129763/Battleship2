@@ -20,6 +20,7 @@
 - [Vídeo de demonstração](#video)
 - [Página do GitHub](#pagina-do-github)
 - [Resultado do último jogo com IA](#resultado-do-jogo-com-ia)
+- [Ficha 6 — Distribuição com Docker (ponto D)](#ficha-6--distribuição-com-docker-ponto-d)
 
 ## PROMPT FINAL
 
@@ -92,6 +93,98 @@ Confirme que compreendeu esta estratégia, inicialize o Diário de Bordo com o M
 ## Resultado do jogo com IA
 
 Total shots: 39
+
+## Ficha 6 — Distribuição com Docker (ponto D)
+
+### D.1 — Preparar o Docker Hub
+
+O membro que criou o repositório GitHub deve criar a conta gratuita no
+[Docker Hub](https://hub.docker.com/), usando a autenticação GitHub indicada
+na ficha, e criar um repositório público chamado `battleship-game`.
+
+No Docker Hub, criar um Personal Access Token com permissões de leitura e
+escrita. Em **Settings → Secrets and variables → Actions** do repositório
+GitHub, configurar:
+
+| Tipo | Nome | Valor |
+| :--- | :--- | :--- |
+| Repository variable (Variables) | `DOCKERHUB_USERNAME` | Nome de utilizador do Docker Hub |
+| Repository secret (Secrets) | `DOCKERHUB_TOKEN` | Token de acesso do Docker Hub |
+
+O token é guardado apenas nos secrets do GitHub.
+
+### D.2 — Gerar o JAR, construir e testar a imagem localmente
+
+Com Maven, JDK 21 e Docker Desktop em execução, executar na raiz do projeto:
+
+```bash
+mvn clean package
+docker build -t battleship-game:latest .
+docker run --rm -d --name battleship-game -p 127.0.0.1:18080:8080 battleship-game:latest
+docker logs battleship-game
+```
+
+O Maven gera `target/BattleshipGamePlayer-2.0.jar` e executa os testes.
+O Dockerfile existente também compila o projeto com Maven e Java 21 dentro
+da etapa de construção; a imagem final contém o JAR e o JRE 21.
+
+O contentor inicia o servidor REST (`restserver.BattleshipServer`). Para
+confirmar o funcionamento, aguardar pelo arranque e registar um jogador:
+
+```bash
+curl --fail --show-error http://localhost:18080/register \
+  -H 'Content-Type: application/json' \
+  -d '{"playerName":"Teste Docker","callbackUrl":"http://host.docker.internal:8082/callback"}'
+```
+
+A resposta deve incluir `"status": "REGISTERED"` e um `gameId`. O URL de
+callback só é usado nas jogadas seguintes; para jogar, deve apontar para
+um cliente acessível a partir do contentor. O contentor disponibiliza a
+API, sem iniciar a janela JavaFX. A porta local 18080 evita conflitos com
+os serviços da parte C da ficha.
+
+Terminar o teste com:
+
+```bash
+docker stop battleship-game
+```
+
+### D.3 — Publicar através do GitHub Actions
+
+O workflow [Build and publish Docker image](.github/workflows/docker-publish.yml)
+é executado em pushes e pull requests para `master`, o ramo principal deste
+repositório. Também permite execução manual em **Actions → Build and publish
+Docker image → Run workflow**.
+
+O workflow gera o JAR, executa os testes unitários, constrói a imagem e
+testa o endpoint `/register` num contentor. Num push para `master` ou numa
+execução manual nesse ramo, publica no Docker Hub as tags:
+
+```text
+UTILIZADOR_DOCKERHUB/battleship-game:latest
+UTILIZADOR_DOCKERHUB/battleship-game:sha-COMMIT
+```
+
+São publicadas variantes `linux/amd64` e `linux/arm64`, para os membros com
+computadores Intel/AMD ou Apple Silicon. Pull requests apenas validam a
+construção e o funcionamento. A publicação requer a configuração de D.1.
+
+Referência: [documentação oficial Docker para GitHub Actions](https://docs.docker.com/build/ci/github-actions/).
+
+### D.4 — Executar a imagem publicada (todos os membros)
+
+Depois da primeira publicação bem-sucedida, cada membro deve substituir
+`UTILIZADOR_DOCKERHUB` pelo nome da conta do grupo e executar:
+
+```bash
+docker pull UTILIZADOR_DOCKERHUB/battleship-game:latest
+docker run --rm -d --name battleship-game -p 127.0.0.1:18080:8080 UTILIZADOR_DOCKERHUB/battleship-game:latest
+docker logs battleship-game
+```
+
+Repetir o pedido `curl` de D.2 e guardar evidência individual da execução
+(por exemplo, captura do Docker Desktop e resposta da API). No fim,
+executar `docker stop battleship-game`.
 
 
 ## 📖 Table of Contents
