@@ -3,6 +3,7 @@ package battleship;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import org.mockito.MockedStatic;
 
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
@@ -10,8 +11,11 @@ import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
+import java.util.ArrayList;
+import java.util.Iterator;
 
 import static org.junit.jupiter.api.Assertions.*;
+import static org.mockito.Mockito.*;
 
 /**
  * Tests for the original Fleet class (no production code changes).
@@ -35,7 +39,7 @@ class FleetTest {
 	@Test
 	@DisplayName("A randomly generated fleet has the configured number of valid ships")
 	void createRandomCreatesFullFleet() {
-		IFleet randomFleet = Fleet.createRandom();
+		IFleet randomFleet = createFleetWithControlledPlacements(false);
 
 		assertNotNull(randomFleet);
 		assertEquals(Fleet.FLEET_SIZE, randomFleet.getShips().size());
@@ -43,14 +47,46 @@ class FleetTest {
 	}
 
 	@Test
-	@DisplayName("Repeated random fleet creation always yields valid fleets, even when ships must be retried")
-	void createRandomRepeatedlyCreatesValidFleets() {
-		// Random placement sometimes collides and forces a retry; many runs exercise that path.
-		for (int i = 0; i < 200; i++) {
-			IFleet randomFleet = Fleet.createRandom();
+	@DisplayName("Fleet creation retries out-of-board and colliding placements")
+	void createRandomRetriesInvalidPlacements() {
+		IFleet randomFleet = createFleetWithControlledPlacements(true);
+		assertEquals(Fleet.FLEET_SIZE, randomFleet.getShips().size());
+		assertTrue(randomFleet.getShips().stream().allMatch(IShip::isInsideBoard));
+		assertEquals(1, randomFleet.getShipsLike("Galeao").size());
+		assertEquals(1, randomFleet.getShipsLike("Fragata").size());
+		assertEquals(2, randomFleet.getShipsLike("Nau").size());
+		assertEquals(3, randomFleet.getShipsLike("Caravela").size());
+		assertEquals(4, randomFleet.getShipsLike("Barca").size());
+	}
 
-			assertEquals(Fleet.FLEET_SIZE, randomFleet.getShips().size());
-			assertTrue(randomFleet.getShips().stream().allMatch(IShip::isInsideBoard));
+	private IFleet createFleetWithControlledPlacements(boolean includeRetries) {
+		List<Position> positions = new ArrayList<>(List.of(
+				new Position('A', 1), new Position('A', 5), new Position('A', 8),
+				new Position('E', 1), new Position('F', 5), new Position('E', 8),
+				new Position('H', 1), new Position('H', 4), new Position('H', 7),
+				new Position('J', 1), new Position('J', 4)));
+		List<Compass> bearings = new ArrayList<>(List.of(
+				Compass.NORTH, Compass.NORTH, Compass.NORTH, Compass.EAST,
+				Compass.EAST, Compass.EAST, Compass.EAST, Compass.NORTH,
+				Compass.NORTH, Compass.NORTH, Compass.NORTH));
+		if (includeRetries) {
+			positions.add(0, new Position(-1, -1));
+			bearings.add(0, Compass.NORTH);
+			positions.add(2, new Position('A', 1));
+			bearings.add(2, Compass.NORTH);
+		}
+		Iterator<Position> positionIterator = positions.iterator();
+		Iterator<Compass> bearingIterator = bearings.iterator();
+		try (MockedStatic<Position> positionMock = mockStatic(Position.class, CALLS_REAL_METHODS);
+			 MockedStatic<Compass> compassMock = mockStatic(Compass.class, CALLS_REAL_METHODS)) {
+			positionMock.when(Position::randomPosition).thenAnswer(call -> positionIterator.next());
+			compassMock.when(Compass::randomBearing).thenAnswer(call -> bearingIterator.next());
+			positionMock.clearInvocations();
+			compassMock.clearInvocations();
+			IFleet result = Fleet.createRandom();
+			positionMock.verify(Position::randomPosition, times(positions.size()));
+			compassMock.verify(Compass::randomBearing, times(bearings.size()));
+			return result;
 		}
 	}
 
