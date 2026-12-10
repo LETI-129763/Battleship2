@@ -51,10 +51,10 @@ jobs:
         run: |
           docker run -d --name battleship-smoke -p 127.0.0.1:18080:8080 battleship-game:latest
           curl --fail --silent --show-error \
-            --retry 15 --retry-delay 2 --retry-connrefused --max-time 10 \
+            --retry 15 --retry-delay 2 --retry-all-errors --retry-max-time 60 --max-time 10 \
             -H 'Content-Type: application/json' \
             -d '{"playerName":"CI","callbackUrl":"http://localhost:9999/callback"}' \
-            http://localhost:18080/register > registration.json
+            --output registration.json http://localhost:18080/register
           python3 -c 'import json; r=json.load(open("registration.json")); assert r["status"] == "REGISTERED" and r["gameId"], r'
 
       - name: Show logs and remove test container
