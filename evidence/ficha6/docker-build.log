@@ -1,0 +1,59 @@
+#0 building with "desktop-linux" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 1.22kB done
+#1 DONE 0.0s
+
+#2 [internal] load metadata for docker.io/library/maven:3.9-eclipse-temurin-21
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/eclipse-temurin:21-jre-alpine
+#3 DONE 0.7s
+
+#4 [internal] load .dockerignore
+#4 transferring context: 135B done
+#4 DONE 0.0s
+
+#5 [stage-1 1/3] FROM docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70
+#5 resolve docker.io/library/eclipse-temurin:21-jre-alpine@sha256:5d7689f47d670aca766b9503a70bccc2d73b4eb9221ae8f714ae958313c4ce70 done
+#5 DONE 0.0s
+
+#6 [build 1/6] FROM docker.io/library/maven:3.9-eclipse-temurin-21@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320
+#6 resolve docker.io/library/maven:3.9-eclipse-temurin-21@sha256:99e61abcff91a9b1333463bd8451fb18495d6eba9250ac66a338b518f8278320 done
+#6 DONE 0.0s
+
+#7 [internal] load build context
+#7 transferring context: 30.30kB done
+#7 DONE 0.0s
+
+#8 [build 2/6] WORKDIR /app
+#8 CACHED
+
+#9 [build 3/6] COPY pom.xml .
+#9 DONE 0.0s
+
+#10 [build 4/6] RUN mvn dependency:go-offline -q
+#10 DONE 29.6s
+
+#11 [build 5/6] COPY src ./src
+#11 DONE 0.2s
+
+#12 [build 6/6] RUN mvn clean package -DskipTests -q
+#12 DONE 9.4s
+
+#13 [stage-1 2/3] WORKDIR /app
+#13 CACHED
+
+#14 [stage-1 3/3] COPY --from=build /app/target/BattleshipGamePlayer-2.0.jar app.jar
+#14 DONE 0.1s
+
+#15 exporting to image
+#15 exporting layers
+#15 exporting layers 0.7s done
+#15 exporting manifest sha256:2e8d2d33ce6e3fa4cc4bc6f7ff5d2eaafaae0f1fbf0d4d0f55858e46a8b1dc2d 0.0s done
+#15 exporting config sha256:8cd8b1950fbea6f068d30ed4a9437fa9131778fb8202d17343ad2671f3ff3ad1 0.0s done
+#15 exporting attestation manifest sha256:8c4d07a9608bb73948fb0228cd7dd9b3d0d61603b5ced5322ace0312315ee8a5 0.0s done
+#15 exporting manifest list sha256:0beb87e60d85fc7896416887cb1983757a731764bd119323ab37394dc6ad572e 0.0s done
+#15 naming to docker.io/library/battleship-game:ficha6 done
+#15 unpacking to docker.io/library/battleship-game:ficha6 0.1s done
+#15 DONE 0.9s

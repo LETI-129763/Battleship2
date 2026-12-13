@@ -1,0 +1,329 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang=""><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>BoardWindow.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">BattleshipGame</a> &gt; <a href="index.source.html" class="el_package">battleship.ui</a> &gt; <span class="el_source">BoardWindow.java</span></div><h1>BoardWindow.java</h1><pre class="source lang-java linenums">package battleship.ui;
+
+import javafx.application.Platform;
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
+import javafx.scene.Scene;
+import javafx.scene.control.Label;
+import javafx.scene.control.Tooltip;
+import javafx.scene.layout.ColumnConstraints;
+import javafx.scene.layout.FlowPane;
+import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
+import javafx.scene.layout.RowConstraints;
+import javafx.scene.layout.VBox;
+import javafx.stage.Stage;
+
+import java.util.Locale;
+import java.util.Objects;
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.ExecutionException;
+
+/**
+ * JavaFX board view that receives immutable snapshots from the command thread.
+ * All scene changes run on the JavaFX Application Thread. Closing the window
+ * hides it; the console owns the lifetime of the JavaFX runtime.
+ */
+public final class BoardWindow {
+    private static CompletableFuture&lt;Void&gt; toolkitReady;
+    private static boolean stopped;
+    private static volatile boolean open;
+    private static BoardSnapshot pendingSnapshot;
+    private static boolean updateQueued;
+
+    /** Window and controls accessed only on the JavaFX Application Thread. */
+    private static Stage stage;
+    private static Label[][] cells;
+    private static Label fleetStatus;
+
+    private BoardWindow() {
+    }
+
+    /**
+     * Opens or shows the window with the supplied snapshot.
+     *
+     * @param snapshot board state copied on the command thread
+     * @throws NullPointerException if the snapshot is null
+     * @throws IllegalStateException if JavaFX cannot start, the launch configuration
+     *                               is unsupported or the runtime was shut down
+     */
+    public static void show(BoardSnapshot snapshot) {
+<span class="fc" id="L52">        Objects.requireNonNull(snapshot, &quot;O estado do tabuleiro não pode ser nulo.&quot;);</span>
+<span class="nc" id="L53">        startToolkit();</span>
+<span class="nc" id="L54">        runAndWait(() -&gt; {</span>
+<span class="nc" id="L55">            synchronized (BoardWindow.class) {</span>
+<span class="nc bnc" id="L56" title="All 2 branches missed.">                if (stopped) {</span>
+<span class="nc" id="L57">                    throw new IllegalStateException(&quot;A janela do tabuleiro já foi encerrada.&quot;);</span>
+                }
+<span class="nc" id="L59">            }</span>
+<span class="nc bnc" id="L60" title="All 2 branches missed.">            if (stage == null) {</span>
+<span class="nc" id="L61">                createWindow(snapshot);</span>
+            }
+<span class="nc" id="L63">            render(snapshot);</span>
+<span class="nc" id="L64">            stage.show();</span>
+<span class="nc" id="L65">            stage.setIconified(false);</span>
+<span class="nc" id="L66">            stage.toFront();</span>
+<span class="nc" id="L67">            open = true;</span>
+<span class="nc" id="L68">        });</span>
+<span class="nc" id="L69">    }</span>
+
+    /** @return true if the board window is open */
+    public static boolean isOpen() {
+<span class="fc" id="L73">        return open;</span>
+    }
+
+    /**
+     * Updates an open window, retaining only the latest pending snapshot during
+     * rapid updates so the JavaFX event queue does not grow without bounds.
+     *
+     * @param snapshot board state copied on the command thread
+     * @throws NullPointerException if the snapshot is null
+     */
+    public static synchronized void update(BoardSnapshot snapshot) {
+<span class="nc" id="L84">        Objects.requireNonNull(snapshot, &quot;O estado do tabuleiro não pode ser nulo.&quot;);</span>
+<span class="nc bnc" id="L85" title="All 4 branches missed.">        if (!open || stopped) {</span>
+<span class="nc" id="L86">            return;</span>
+        }
+<span class="nc" id="L88">        pendingSnapshot = snapshot;</span>
+<span class="nc bnc" id="L89" title="All 2 branches missed.">        if (!updateQueued) {</span>
+<span class="nc" id="L90">            updateQueued = true;</span>
+<span class="nc" id="L91">            Platform.runLater(BoardWindow::applyPendingUpdate);</span>
+        }
+<span class="nc" id="L93">    }</span>
+
+    /**
+     * Permanently closes the window and exits JavaFX when the console ends.
+     * Does not initialize JavaFX if the window has never been opened.
+     */
+    public static void shutdown() {
+        CompletableFuture&lt;Void&gt; ready;
+<span class="fc" id="L101">        synchronized (BoardWindow.class) {</span>
+<span class="fc bfc" id="L102" title="All 2 branches covered.">            if (stopped) {</span>
+<span class="fc" id="L103">                return;</span>
+            }
+<span class="fc" id="L105">            stopped = true;</span>
+<span class="fc" id="L106">            open = false;</span>
+<span class="fc" id="L107">            pendingSnapshot = null;</span>
+<span class="fc" id="L108">            ready = toolkitReady;</span>
+<span class="fc" id="L109">        }</span>
+<span class="pc bpc" id="L110" title="3 of 4 branches missed.">        if (ready != null &amp;&amp; !ready.isCompletedExceptionally()) {</span>
+<span class="nc" id="L111">            ready.thenRun(() -&gt; Platform.runLater(() -&gt; {</span>
+<span class="nc bnc" id="L112" title="All 2 branches missed.">                if (stage != null) {</span>
+<span class="nc" id="L113">                    stage.close();</span>
+<span class="nc" id="L114">                    stage = null;</span>
+<span class="nc" id="L115">                    cells = null;</span>
+<span class="nc" id="L116">                    fleetStatus = null;</span>
+                }
+<span class="nc" id="L118">                Platform.exit();</span>
+<span class="nc" id="L119">            }));</span>
+        }
+<span class="fc" id="L121">    }</span>
+
+    /** Starts the toolkit once and keeps it alive when the last window is hidden. */
+    private static synchronized void startToolkit() {
+<span class="pc bpc" id="L125" title="1 of 2 branches missed.">        if (stopped) {</span>
+<span class="fc" id="L126">            throw new IllegalStateException(&quot;A janela do tabuleiro já foi encerrada.&quot;);</span>
+        }
+<span class="nc bnc" id="L128" title="All 2 branches missed.">        if (toolkitReady == null) {</span>
+<span class="nc bnc" id="L129" title="All 2 branches missed.">            if (!Platform.class.getModule().isNamed()) {</span>
+<span class="nc" id="L130">                throw new IllegalStateException(&quot;Inicie o jogo através de battleship.Main &quot;</span>
+                        + &quot;para carregar os módulos JavaFX.&quot;);
+            }
+<span class="nc" id="L133">            CompletableFuture&lt;Void&gt; ready = new CompletableFuture&lt;&gt;();</span>
+<span class="nc" id="L134">            toolkitReady = ready;</span>
+            try {
+<span class="nc" id="L136">                Platform.startup(() -&gt; {</span>
+<span class="nc" id="L137">                    Platform.setImplicitExit(false);</span>
+<span class="nc" id="L138">                    ready.complete(null);</span>
+<span class="nc" id="L139">                });</span>
+<span class="nc" id="L140">            } catch (RuntimeException | LinkageError failure) {</span>
+<span class="nc" id="L141">                ready.completeExceptionally(failure);</span>
+<span class="nc" id="L142">            }</span>
+        }
+<span class="nc" id="L144">        await(toolkitReady);</span>
+<span class="nc" id="L145">    }</span>
+
+    /** Executes a scene operation on the JavaFX thread and propagates failures. */
+    private static void runAndWait(Runnable action) {
+<span class="nc bnc" id="L149" title="All 2 branches missed.">        if (Platform.isFxApplicationThread()) {</span>
+<span class="nc" id="L150">            action.run();</span>
+<span class="nc" id="L151">            return;</span>
+        }
+<span class="nc" id="L153">        CompletableFuture&lt;Void&gt; completion = new CompletableFuture&lt;&gt;();</span>
+<span class="nc" id="L154">        Platform.runLater(() -&gt; {</span>
+            try {
+<span class="nc" id="L156">                action.run();</span>
+<span class="nc" id="L157">                completion.complete(null);</span>
+<span class="nc" id="L158">            } catch (RuntimeException | Error failure) {</span>
+<span class="nc" id="L159">                completion.completeExceptionally(failure);</span>
+<span class="nc" id="L160">            }</span>
+<span class="nc" id="L161">        });</span>
+<span class="nc" id="L162">        await(completion);</span>
+<span class="nc" id="L163">    }</span>
+
+    /** Waits for a JavaFX operation while preserving interruption and its cause. */
+    private static void await(CompletableFuture&lt;Void&gt; completion) {
+        try {
+<span class="nc" id="L168">            completion.get();</span>
+<span class="nc" id="L169">        } catch (InterruptedException e) {</span>
+<span class="nc" id="L170">            Thread.currentThread().interrupt();</span>
+<span class="nc" id="L171">            throw new IllegalStateException(&quot;Operação da janela interrompida.&quot;, e);</span>
+<span class="nc" id="L172">        } catch (ExecutionException e) {</span>
+<span class="nc" id="L173">            Throwable cause = e.getCause();</span>
+<span class="nc bnc" id="L174" title="All 4 branches missed.">            if (cause instanceof Error error &amp;&amp; !(cause instanceof LinkageError)) {</span>
+<span class="nc" id="L175">                throw error;</span>
+            }
+<span class="nc" id="L177">            throw new IllegalStateException(&quot;Não foi possível iniciar ou atualizar a janela: &quot;</span>
+<span class="nc" id="L178">                    + cause.getMessage(), cause);</span>
+<span class="nc" id="L179">        }</span>
+<span class="nc" id="L180">    }</span>
+
+    /** Applies the latest snapshot without reading the mutable game model. */
+    private static void applyPendingUpdate() {
+        BoardSnapshot snapshot;
+<span class="nc" id="L185">        synchronized (BoardWindow.class) {</span>
+<span class="nc" id="L186">            updateQueued = false;</span>
+<span class="nc" id="L187">            snapshot = pendingSnapshot;</span>
+<span class="nc" id="L188">            pendingSnapshot = null;</span>
+<span class="nc bnc" id="L189" title="All 4 branches missed.">            if (stopped || !open) {</span>
+<span class="nc" id="L190">                return;</span>
+            }
+<span class="nc" id="L192">        }</span>
+<span class="nc bnc" id="L193" title="All 2 branches missed.">        if (snapshot != null) {</span>
+<span class="nc" id="L194">            render(snapshot);</span>
+        }
+<span class="nc" id="L196">    }</span>
+
+    /** Builds the scene programmatically on the JavaFX Application Thread. */
+    private static void createWindow(BoardSnapshot snapshot) {
+<span class="nc" id="L200">        Label title = new Label(&quot;O meu tabuleiro&quot;);</span>
+<span class="nc" id="L201">        title.getStyleClass().add(&quot;board-title&quot;);</span>
+<span class="nc" id="L202">        fleetStatus = new Label();</span>
+<span class="nc" id="L203">        fleetStatus.getStyleClass().add(&quot;fleet-status&quot;);</span>
+<span class="nc" id="L204">        VBox header = new VBox(6, title, fleetStatus);</span>
+
+<span class="nc" id="L206">        GridPane board = createBoard(snapshot);</span>
+<span class="nc" id="L207">        VBox.setVgrow(board, Priority.ALWAYS);</span>
+<span class="nc" id="L208">        Label legendTitle = new Label(&quot;Legenda&quot;);</span>
+<span class="nc" id="L209">        legendTitle.getStyleClass().add(&quot;legend-title&quot;);</span>
+<span class="nc" id="L210">        FlowPane legend = new FlowPane(16, 10);</span>
+<span class="nc bnc" id="L211" title="All 2 branches missed.">        for (BoardCellState state : BoardCellState.values()) {</span>
+<span class="nc" id="L212">            Label marker = new Label(symbol(state));</span>
+<span class="nc" id="L213">            marker.getStyleClass().addAll(&quot;board-cell&quot;, &quot;legend-marker&quot;, styleClass(state));</span>
+<span class="nc" id="L214">            marker.setMinSize(30, 30);</span>
+<span class="nc" id="L215">            marker.setPrefSize(30, 30);</span>
+<span class="nc" id="L216">            marker.setAlignment(Pos.CENTER);</span>
+<span class="nc" id="L217">            HBox entry = new HBox(7, marker, new Label(description(state)));</span>
+<span class="nc" id="L218">            entry.setAlignment(Pos.CENTER_LEFT);</span>
+<span class="nc" id="L219">            legend.getChildren().add(entry);</span>
+        }
+<span class="nc" id="L221">        Label hint = new Label(&quot;Jogue na consola. Use janela para voltar a abrir este tabuleiro.&quot;);</span>
+<span class="nc" id="L222">        hint.getStyleClass().add(&quot;board-hint&quot;);</span>
+<span class="nc" id="L223">        hint.setWrapText(true);</span>
+<span class="nc" id="L224">        VBox footer = new VBox(10, legendTitle, legend, hint);</span>
+
+<span class="nc" id="L226">        VBox root = new VBox(20, header, board, footer);</span>
+<span class="nc" id="L227">        root.setPadding(new Insets(24));</span>
+<span class="nc" id="L228">        root.getStyleClass().add(&quot;board-root&quot;);</span>
+<span class="nc" id="L229">        Scene scene = new Scene(root, 620, 740);</span>
+<span class="nc" id="L230">        scene.getStylesheets().add(Objects.requireNonNull(</span>
+<span class="nc" id="L231">                BoardWindow.class.getResource(&quot;board.css&quot;), &quot;Falta o estilo do tabuleiro.&quot;).toExternalForm());</span>
+
+<span class="nc" id="L233">        Stage window = new Stage();</span>
+<span class="nc" id="L234">        window.setTitle(&quot;Battleship — O meu tabuleiro&quot;);</span>
+<span class="nc" id="L235">        window.setScene(scene);</span>
+<span class="nc" id="L236">        window.setMinWidth(520);</span>
+<span class="nc" id="L237">        window.setMinHeight(660);</span>
+<span class="nc" id="L238">        window.setOnHidden(event -&gt; open = false);</span>
+<span class="nc" id="L239">        stage = window;</span>
+<span class="nc" id="L240">    }</span>
+
+    /** Builds a grid containing coordinate labels and one label per board cell. */
+    private static GridPane createBoard(BoardSnapshot snapshot) {
+<span class="nc" id="L244">        GridPane board = new GridPane();</span>
+<span class="nc" id="L245">        board.getStyleClass().add(&quot;board-grid&quot;);</span>
+<span class="nc" id="L246">        board.setHgap(5);</span>
+<span class="nc" id="L247">        board.setVgap(5);</span>
+<span class="nc" id="L248">        board.setPadding(new Insets(14));</span>
+<span class="nc" id="L249">        board.setAlignment(Pos.CENTER);</span>
+<span class="nc" id="L250">        board.getColumnConstraints().add(new ColumnConstraints(24));</span>
+<span class="nc" id="L251">        board.getRowConstraints().add(new RowConstraints(24));</span>
+<span class="nc bnc" id="L252" title="All 2 branches missed.">        for (int column = 0; column &lt; snapshot.getColumns(); column++) {</span>
+<span class="nc" id="L253">            ColumnConstraints width = new ColumnConstraints(24, 42, Double.MAX_VALUE);</span>
+<span class="nc" id="L254">            width.setHgrow(Priority.ALWAYS);</span>
+<span class="nc" id="L255">            board.getColumnConstraints().add(width);</span>
+<span class="nc" id="L256">            board.add(coordinate(Integer.toString(column + 1)), column + 1, 0);</span>
+        }
+<span class="nc" id="L258">        cells = new Label[snapshot.getRows()][snapshot.getColumns()];</span>
+<span class="nc bnc" id="L259" title="All 2 branches missed.">        for (int row = 0; row &lt; snapshot.getRows(); row++) {</span>
+<span class="nc" id="L260">            RowConstraints height = new RowConstraints(24, 42, Double.MAX_VALUE);</span>
+<span class="nc" id="L261">            height.setVgrow(Priority.ALWAYS);</span>
+<span class="nc" id="L262">            board.getRowConstraints().add(height);</span>
+<span class="nc" id="L263">            board.add(coordinate(Character.toString((char) ('A' + row))), 0, row + 1);</span>
+<span class="nc bnc" id="L264" title="All 2 branches missed.">            for (int column = 0; column &lt; snapshot.getColumns(); column++) {</span>
+<span class="nc" id="L265">                Label cell = new Label();</span>
+<span class="nc" id="L266">                cell.setAlignment(Pos.CENTER);</span>
+<span class="nc" id="L267">                cell.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);</span>
+<span class="nc" id="L268">                cell.setTooltip(new Tooltip());</span>
+<span class="nc" id="L269">                cells[row][column] = cell;</span>
+<span class="nc" id="L270">                board.add(cell, column + 1, row + 1);</span>
+            }
+        }
+<span class="nc" id="L273">        return board;</span>
+    }
+
+    /** Creates a coordinate label that stays centered as the window is resized. */
+    private static Label coordinate(String value) {
+<span class="nc" id="L278">        Label label = new Label(value);</span>
+<span class="nc" id="L279">        label.getStyleClass().add(&quot;coordinate&quot;);</span>
+<span class="nc" id="L280">        label.setMaxSize(Double.MAX_VALUE, Double.MAX_VALUE);</span>
+<span class="nc" id="L281">        label.setAlignment(Pos.CENTER);</span>
+<span class="nc" id="L282">        return label;</span>
+    }
+
+    /** Refreshes the existing controls from a snapshot on the JavaFX thread. */
+    private static void render(BoardSnapshot snapshot) {
+<span class="nc" id="L287">        fleetStatus.setText(&quot;Navios a flutuar: &quot; + snapshot.getRemainingShips());</span>
+<span class="nc bnc" id="L288" title="All 2 branches missed.">        for (int row = 0; row &lt; snapshot.getRows(); row++) {</span>
+<span class="nc bnc" id="L289" title="All 2 branches missed.">            for (int column = 0; column &lt; snapshot.getColumns(); column++) {</span>
+<span class="nc" id="L290">                BoardCellState state = snapshot.getCellState(row, column);</span>
+<span class="nc" id="L291">                Label cell = cells[row][column];</span>
+<span class="nc" id="L292">                cell.setText(symbol(state));</span>
+<span class="nc" id="L293">                cell.getStyleClass().setAll(&quot;board-cell&quot;, styleClass(state));</span>
+<span class="nc" id="L294">                String detail = (char) ('A' + row) + Integer.toString(column + 1)</span>
+<span class="nc" id="L295">                        + &quot;: &quot; + description(state);</span>
+<span class="nc" id="L296">                cell.getTooltip().setText(detail);</span>
+<span class="nc" id="L297">                cell.setAccessibleText(detail);</span>
+            }
+        }
+<span class="nc" id="L300">    }</span>
+
+    /** Returns the CSS class used for a cell state. */
+    private static String styleClass(BoardCellState state) {
+<span class="nc" id="L304">        return state.name().toLowerCase(Locale.ROOT);</span>
+    }
+
+    /** Returns a symbol that distinguishes a state without relying on color. */
+    private static String symbol(BoardCellState state) {
+<span class="nc bnc" id="L309" title="All 5 branches missed.">        return switch (state) {</span>
+<span class="nc" id="L310">            case EMPTY -&gt; &quot;~&quot;;</span>
+<span class="nc" id="L311">            case SHIP -&gt; &quot;#&quot;;</span>
+<span class="nc" id="L312">            case MISS -&gt; &quot;o&quot;;</span>
+<span class="nc" id="L313">            case HIT -&gt; &quot;*&quot;;</span>
+<span class="nc" id="L314">            case SUNK -&gt; &quot;X&quot;;</span>
+        };
+    }
+
+    /** Returns the Portuguese label displayed for a cell state. */
+    private static String description(BoardCellState state) {
+<span class="nc bnc" id="L320" title="All 5 branches missed.">        return switch (state) {</span>
+<span class="nc" id="L321">            case EMPTY -&gt; &quot;Água&quot;;</span>
+<span class="nc" id="L322">            case SHIP -&gt; &quot;Navio&quot;;</span>
+<span class="nc" id="L323">            case MISS -&gt; &quot;Tiro na água&quot;;</span>
+<span class="nc" id="L324">            case HIT -&gt; &quot;Navio atingido&quot;;</span>
+<span class="nc" id="L325">            case SUNK -&gt; &quot;Navio afundado&quot;;</span>
+        };
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

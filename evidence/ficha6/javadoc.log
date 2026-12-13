@@ -1,0 +1,22 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------< pt.iscte-iul.istar:BattleshipGamePlayer >---------------
+[INFO] Building BattleshipGame 2.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] >>> javadoc:3.12.0:javadoc (default-cli) > generate-sources @ BattleshipGamePlayer >>>
+[INFO] 
+[INFO] --- jacoco:0.8.14:prepare-agent (default) @ BattleshipGamePlayer ---
+[INFO] argLine set to -javaagent:/root/.m2/repository/org/jacoco/org.jacoco.agent/0.8.14/org.jacoco.agent-0.8.14-runtime.jar=destfile=/workspace/target/jacoco.exec
+[INFO] 
+[INFO] <<< javadoc:3.12.0:javadoc (default-cli) < generate-sources @ BattleshipGamePlayer <<<
+[INFO] 
+[INFO] 
+[INFO] --- javadoc:3.12.0:javadoc (default-cli) @ BattleshipGamePlayer ---
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  19.163 s
+[INFO] Finished at: 2026-12-13T14:48:04Z
+[INFO] ------------------------------------------------------------------------

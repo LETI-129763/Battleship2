@@ -1,0 +1,54 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------< pt.iscte-iul.istar:BattleshipGamePlayer >---------------
+[INFO] Building BattleshipGame 2.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- antrun:3.2.0:run (readme-to-site) @ BattleshipGamePlayer ---
+[INFO] Executing tasks
+[INFO]      [copy] Copying 1 file to /workspace/target/generated-site/markdown
+[INFO] Executed tasks
+[INFO] 
+[INFO] --- site:3.22.0:site (default-site) @ BattleshipGamePlayer ---
+[INFO] Rendering site for default locale
+[INFO] Configuring report plugin maven-surefire-report-plugin:3.5.4
+[INFO] Configured 1 report for maven-surefire-report-plugin:3.5.4: report-only
+[INFO] Configuring report plugin jacoco-maven-plugin:0.8.14
+[INFO] Configured 1 report for jacoco-maven-plugin:0.8.14: report
+[INFO] Configuring report plugin maven-project-info-reports-plugin:3.9.0
+[INFO] Configured 3 reports for maven-project-info-reports-plugin:3.9.0: summary, dependencies, plugins
+[INFO] Configuring report plugin maven-javadoc-plugin:3.12.0
+[INFO] Preparing maven-javadoc-plugin:javadoc report requires 'generate-sources' forked phase execution
+[INFO] 
+[INFO] >>> javadoc:3.12.0:javadoc (default-site) > generate-sources @ BattleshipGamePlayer >>>
+[INFO] 
+[INFO] --- jacoco:0.8.14:prepare-agent (default) @ BattleshipGamePlayer ---
+[INFO] argLine set to -javaagent:/root/.m2/repository/org/jacoco/org.jacoco.agent/0.8.14/org.jacoco.agent-0.8.14-runtime.jar=destfile=/workspace/target/jacoco.exec
+[INFO] 
+[INFO] <<< javadoc:3.12.0:javadoc (default-site) < generate-sources @ BattleshipGamePlayer <<<
+[INFO] 
+[INFO] 'generate-sources' forked phase execution for maven-javadoc-plugin:javadoc report preparation done
+[INFO] Configured 1 report for maven-javadoc-plugin:3.12.0: javadoc
+[WARNING] Site model of 'pt.iscte-iul.istar:BattleshipGamePlayer:jar:2.0' for default locale is still using the old pre-version 2.0.0 model. You MUST migrate to the new model as soon as possible otherwise your build will break in the future!
+[INFO] Relativizing site links with respect to localized project URL: https://leti-129763.github.io/Battleship2/
+[INFO] Rendering content with org.apache.maven.skins:maven-fluido-skin:jar:2.1.0 skin
+[INFO] Rendering 1 generated Doxia document: 1 markdown
+[INFO] Rendering 8 report documents
+[INFO] Generating "Surefire" report             --- maven-surefire-report-plugin:3.5.4:report-only
+[WARNING] Unable to locate Test Source XRef to link to -- DISABLED
+[INFO] Generating "JaCoCo" report               --- jacoco-maven-plugin:0.8.14:report
+[INFO] Loading execution data file /workspace/target/jacoco.exec
+[INFO] Analyzed bundle 'BattleshipGame' with 51 classes
+[INFO] Generating "Summary" report              --- maven-project-info-reports-plugin:3.9.0:summary
+[INFO] Generating "Dependencies" report         --- maven-project-info-reports-plugin:3.9.0:dependencies
+[INFO] Generating "Plugins" report              --- maven-project-info-reports-plugin:3.9.0:plugins
+[INFO] Generating "Javadoc" report              --- maven-javadoc-plugin:3.12.0:javadoc
+[INFO] Generating "Project Information" report  --- maven-site-plugin:3.22.0:project-info
+[INFO] Generating "Generated Reports" report    --- maven-site-plugin:3.22.0:project-reports
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  21.433 s
+[INFO] Finished at: 2026-12-13T14:46:43Z
+[INFO] ------------------------------------------------------------------------
