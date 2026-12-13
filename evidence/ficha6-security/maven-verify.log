@@ -1,0 +1,2674 @@
+[INFO] Scanning for projects...
+[INFO] 
+[INFO] --------------< pt.iscte-iul.istar:BattleshipGamePlayer >---------------
+[INFO] Building BattleshipGame 2.0
+[INFO]   from pom.xml
+[INFO] --------------------------------[ jar ]---------------------------------
+[INFO] 
+[INFO] --- clean:3.2.0:clean (default-clean) @ BattleshipGamePlayer ---
+[INFO] 
+[INFO] --- resources:3.4.0:resources (default-resources) @ BattleshipGamePlayer ---
+[INFO] Copying 3 resources from src/main/resources to target/classes
+[INFO] 
+[INFO] --- compiler:3.11.0:compile (default-compile) @ BattleshipGamePlayer ---
+[INFO] Changes detected - recompiling the module! :source
+[INFO] Compiling 46 source files with javac [debug target 21] to target/classes
+[INFO] Annotation processing is enabled because one or more processors were found
+  on the class path. A future release of javac may disable annotation processing
+  unless at least one processor is specified by name (-processor), or a search
+  path is specified (--processor-path, --processor-module-path), or annotation
+  processing is enabled explicitly (-proc:only, -proc:full).
+  Use -Xlint:-options to suppress this message.
+  Use -proc:none to disable annotation processing.
+[INFO] 
+[INFO] --- resources:3.4.0:testResources (default-testResources) @ BattleshipGamePlayer ---
+[INFO] skip non existing resourceDirectory /workspace/src/test/resources
+[INFO] 
+[INFO] --- compiler:3.11.0:testCompile (default-testCompile) @ BattleshipGamePlayer ---
+[INFO] Changes detected - recompiling the module! :dependency
+[INFO] Compiling 21 source files with javac [debug target 21] to target/test-classes
+[INFO] Annotation processing is enabled because one or more processors were found
+  on the class path. A future release of javac may disable annotation processing
+  unless at least one processor is specified by name (-processor), or a search
+  path is specified (--processor-path, --processor-module-path), or annotation
+  processing is enabled explicitly (-proc:only, -proc:full).
+  Use -Xlint:-options to suppress this message.
+  Use -proc:none to disable annotation processing.
+[INFO] 
+[INFO] --- surefire:3.1.2:test (default-test) @ BattleshipGamePlayer ---
+[INFO] Using auto detected provider org.apache.maven.surefire.junitplatform.JUnitPlatformProvider
+[INFO] 
+[INFO] -------------------------------------------------------
+[INFO]  T E S T S
+[INFO] -------------------------------------------------------
+[INFO] Running battleship.ui.BoardSnapshotTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.034 s -- in battleship.ui.BoardSnapshotTest
+[INFO] Running battleship.BargeTest
+[INFO] Tests run: 18, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.022 s -- in battleship.BargeTest
+[INFO] Running battleship.GameTest
+Jogada nº1 -> 2 tiros válidos: 2 tiros na água, 1 tiro repetido
+{
+  "validShots" : 2,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 1,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 2
+}
+
+Jogada nº2 -> 1 tiro válido: 1 tiro na água, 1 tiro repetido, 1 tiro exterior
+{
+  "validShots" : 1,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 1,
+  "outsideShots" : 1,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 1
+}
+
+Jogada nº1 -> 3 tiros válidos: 3 tiros na água
+{
+  "validShots" : 3,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 0,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 3
+}
+
+
+rajada A1 A2 A3 
+Jogada nº1 -> 3 tiros válidos: 3 tiros na água
+{
+  "validShots" : 3,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 0,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 3
+}
+
+[ {
+  "row" : "A",
+  "column" : 1
+}, {
+  "row" : "A",
+  "column" : 2
+}, {
+  "row" : "A",
+  "column" : 3
+} ]
+
+
+rajada A2 A3 A1 
+Jogada nº1 -> 3 tiros válidos: 3 tiros na água
+{
+  "validShots" : 3,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 0,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 3
+}
+
+[ {
+  "row" : "A",
+  "column" : 2
+}, {
+  "row" : "A",
+  "column" : 3
+}, {
+  "row" : "A",
+  "column" : 1
+} ]
+
+
+rajada A3 A2 A1 
+Jogada nº1 -> 3 tiros válidos: 3 tiros na água
+{
+  "validShots" : 3,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 0,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 3
+}
+
+[ {
+  "row" : "A",
+  "column" : 3
+}, {
+  "row" : "A",
+  "column" : 2
+}, {
+  "row" : "A",
+  "column" : 1
+} ]
+
+
+rajada A3 A1 A2 
+Jogada nº1 -> 3 tiros válidos: 3 tiros na água
+{
+  "validShots" : 3,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 0,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 3
+}
+
+[ {
+  "row" : "A",
+  "column" : 3
+}, {
+  "row" : "A",
+  "column" : 1
+}, {
+  "row" : "A",
+  "column" : 2
+} ]
+
+
+rajada A3 A1 A2 
+Jogada nº1 -> 3 tiros válidos: 3 tiros na água
+{
+  "validShots" : 3,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 0,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 3
+}
+
+[ {
+  "row" : "A",
+  "column" : 3
+}, {
+  "row" : "A",
+  "column" : 1
+}, {
+  "row" : "A",
+  "column" : 2
+} ]
+
+
+rajada A1 A3 A2 
+Jogada nº1 -> 3 tiros válidos: 3 tiros na água
+{
+  "validShots" : 3,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 0,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 3
+}
+
+[ {
+  "row" : "A",
+  "column" : 1
+}, {
+  "row" : "A",
+  "column" : 3
+}, {
+  "row" : "A",
+  "column" : 2
+} ]
+
+
+rajada A2 A3 A1 
+Jogada nº1 -> 3 tiros válidos: 3 tiros na água
+{
+  "validShots" : 3,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 0,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 3
+}
+
+[ {
+  "row" : "A",
+  "column" : 2
+}, {
+  "row" : "A",
+  "column" : 3
+}, {
+  "row" : "A",
+  "column" : 1
+} ]
+
+
+rajada A2 A3 A1 
+Jogada nº1 -> 3 tiros válidos: 3 tiros na água
+{
+  "validShots" : 3,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 0,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 3
+}
+
+[ {
+  "row" : "A",
+  "column" : 2
+}, {
+  "row" : "A",
+  "column" : 3
+}, {
+  "row" : "A",
+  "column" : 1
+} ]
+
+
+rajada A2 A1 A3 
+Jogada nº1 -> 3 tiros válidos: 3 tiros na água
+{
+  "validShots" : 3,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 0,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 3
+}
+
+[ {
+  "row" : "A",
+  "column" : 2
+}, {
+  "row" : "A",
+  "column" : 1
+}, {
+  "row" : "A",
+  "column" : 3
+} ]
+
+
+rajada A3 A2 A1 
+Jogada nº1 -> 3 tiros válidos: 3 tiros na água
+{
+  "validShots" : 3,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 0,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 3
+}
+
+[ {
+  "row" : "A",
+  "column" : 3
+}, {
+  "row" : "A",
+  "column" : 2
+}, {
+  "row" : "A",
+  "column" : 1
+} ]
+
+
+rajada A2 A1 A3 
+Jogada nº1 -> 3 tiros válidos: 3 tiros na água
+{
+  "validShots" : 3,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 0,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 3
+}
+
+[ {
+  "row" : "A",
+  "column" : 2
+}, {
+  "row" : "A",
+  "column" : 1
+}, {
+  "row" : "A",
+  "column" : 3
+} ]
+
+
+rajada A3 A2 A1 
+Jogada nº1 -> 3 tiros válidos: 3 tiros na água
+{
+  "validShots" : 3,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 0,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 3
+}
+
+[ {
+  "row" : "A",
+  "column" : 3
+}, {
+  "row" : "A",
+  "column" : 2
+}, {
+  "row" : "A",
+  "column" : 1
+} ]
+
+
+rajada A3 A2 A1 
+Jogada nº1 -> 3 tiros válidos: 3 tiros na água
+{
+  "validShots" : 3,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 0,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 3
+}
+
+[ {
+  "row" : "A",
+  "column" : 3
+}, {
+  "row" : "A",
+  "column" : 2
+}, {
+  "row" : "A",
+  "column" : 1
+} ]
+
+
+rajada A1 A3 A2 
+Jogada nº1 -> 3 tiros válidos: 3 tiros na água
+{
+  "validShots" : 3,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 0,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 3
+}
+
+[ {
+  "row" : "A",
+  "column" : 1
+}, {
+  "row" : "A",
+  "column" : 3
+}, {
+  "row" : "A",
+  "column" : 2
+} ]
+
+
+rajada A1 A2 A3 
+Jogada nº1 -> 3 tiros válidos: 3 tiros na água
+{
+  "validShots" : 3,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 0,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 3
+}
+
+[ {
+  "row" : "A",
+  "column" : 1
+}, {
+  "row" : "A",
+  "column" : 2
+}, {
+  "row" : "A",
+  "column" : 3
+} ]
+
+
+rajada A2 A1 A3 
+Jogada nº1 -> 3 tiros válidos: 3 tiros na água
+{
+  "validShots" : 3,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 0,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 3
+}
+
+[ {
+  "row" : "A",
+  "column" : 2
+}, {
+  "row" : "A",
+  "column" : 1
+}, {
+  "row" : "A",
+  "column" : 3
+} ]
+
+
+rajada A2 A3 A1 
+Jogada nº1 -> 3 tiros válidos: 3 tiros na água
+{
+  "validShots" : 3,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 0,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 3
+}
+
+[ {
+  "row" : "A",
+  "column" : 2
+}, {
+  "row" : "A",
+  "column" : 3
+}, {
+  "row" : "A",
+  "column" : 1
+} ]
+
+
+rajada A1 A3 A2 
+Jogada nº1 -> 3 tiros válidos: 3 tiros na água
+{
+  "validShots" : 3,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 0,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 3
+}
+
+[ {
+  "row" : "A",
+  "column" : 1
+}, {
+  "row" : "A",
+  "column" : 3
+}, {
+  "row" : "A",
+  "column" : 2
+} ]
+
+
+rajada A3 A1 A2 
+Jogada nº1 -> 3 tiros válidos: 3 tiros na água
+{
+  "validShots" : 3,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 0,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 3
+}
+
+[ {
+  "row" : "A",
+  "column" : 3
+}, {
+  "row" : "A",
+  "column" : 1
+}, {
+  "row" : "A",
+  "column" : 2
+} ]
+
+
+rajada A3 A1 A2 
+Jogada nº1 -> 3 tiros válidos: 3 tiros na água
+{
+  "validShots" : 3,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 0,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 3
+}
+
+[ {
+  "row" : "A",
+  "column" : 3
+}, {
+  "row" : "A",
+  "column" : 1
+}, {
+  "row" : "A",
+  "column" : 2
+} ]
+
+
+rajada A1 A2 A3 
+Jogada nº1 -> 3 tiros válidos: 3 tiros na água
+{
+  "validShots" : 3,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 0,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 3
+}
+
+[ {
+  "row" : "A",
+  "column" : 1
+}, {
+  "row" : "A",
+  "column" : 2
+}, {
+  "row" : "A",
+  "column" : 3
+} ]
+
+
+rajada A3 A2 A1 
+Jogada nº1 -> 3 tiros válidos: 3 tiros na água
+{
+  "validShots" : 3,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 0,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 3
+}
+
+[ {
+  "row" : "A",
+  "column" : 3
+}, {
+  "row" : "A",
+  "column" : 2
+}, {
+  "row" : "A",
+  "column" : 1
+} ]
+
+
+rajada A1 A3 A2 
+Jogada nº1 -> 3 tiros válidos: 3 tiros na água
+{
+  "validShots" : 3,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 0,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 3
+}
+
+[ {
+  "row" : "A",
+  "column" : 1
+}, {
+  "row" : "A",
+  "column" : 3
+}, {
+  "row" : "A",
+  "column" : 2
+} ]
+
+
+rajada A3 A2 A1 
+Jogada nº1 -> 3 tiros válidos: 3 tiros na água
+{
+  "validShots" : 3,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 0,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 3
+}
+
+[ {
+  "row" : "A",
+  "column" : 3
+}, {
+  "row" : "A",
+  "column" : 2
+}, {
+  "row" : "A",
+  "column" : 1
+} ]
+
+
+rajada A2 A1 A3 
+Jogada nº1 -> 3 tiros válidos: 3 tiros na água
+{
+  "validShots" : 3,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 0,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 3
+}
+
+[ {
+  "row" : "A",
+  "column" : 2
+}, {
+  "row" : "A",
+  "column" : 1
+}, {
+  "row" : "A",
+  "column" : 3
+} ]
+
+
+rajada A2 A3 A1 
+Jogada nº1 -> 3 tiros válidos: 3 tiros na água
+{
+  "validShots" : 3,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 0,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 3
+}
+
+[ {
+  "row" : "A",
+  "column" : 2
+}, {
+  "row" : "A",
+  "column" : 3
+}, {
+  "row" : "A",
+  "column" : 1
+} ]
+
+
+rajada A1 A3 A2 
+Jogada nº1 -> 3 tiros válidos: 3 tiros na água
+{
+  "validShots" : 3,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 0,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 3
+}
+
+[ {
+  "row" : "A",
+  "column" : 1
+}, {
+  "row" : "A",
+  "column" : 3
+}, {
+  "row" : "A",
+  "column" : 2
+} ]
+
+
+rajada A2 A3 A1 
+Jogada nº1 -> 3 tiros válidos: 3 tiros na água
+{
+  "validShots" : 3,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 0,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 3
+}
+
+[ {
+  "row" : "A",
+  "column" : 2
+}, {
+  "row" : "A",
+  "column" : 3
+}, {
+  "row" : "A",
+  "column" : 1
+} ]
+
+
+rajada A2 A3 A1 
+Jogada nº1 -> 3 tiros válidos: 3 tiros na água
+{
+  "validShots" : 3,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 0,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 3
+}
+
+[ {
+  "row" : "A",
+  "column" : 2
+}, {
+  "row" : "A",
+  "column" : 3
+}, {
+  "row" : "A",
+  "column" : 1
+} ]
+
+
+rajada A2 A3 A1 
+Jogada nº1 -> 3 tiros válidos: 3 tiros na água
+{
+  "validShots" : 3,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 0,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 3
+}
+
+[ {
+  "row" : "A",
+  "column" : 2
+}, {
+  "row" : "A",
+  "column" : 3
+}, {
+  "row" : "A",
+  "column" : 1
+} ]
+
+
+rajada A1 A3 A2 
+Jogada nº1 -> 3 tiros válidos: 3 tiros na água
+{
+  "validShots" : 3,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 0,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 3
+}
+
+[ {
+  "row" : "A",
+  "column" : 1
+}, {
+  "row" : "A",
+  "column" : 3
+}, {
+  "row" : "A",
+  "column" : 2
+} ]
+
+
+rajada A3 A2 A1 
+Jogada nº1 -> 3 tiros válidos: 3 tiros na água
+{
+  "validShots" : 3,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 0,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 3
+}
+
+[ {
+  "row" : "A",
+  "column" : 3
+}, {
+  "row" : "A",
+  "column" : 2
+}, {
+  "row" : "A",
+  "column" : 1
+} ]
+
+
+rajada A2 E10 B6 
+Jogada nº1 -> 3 tiros válidos: 3 tiros na água
+{
+  "validShots" : 3,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 0,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 3
+}
+
+[ {
+  "row" : "A",
+  "column" : 2
+}, {
+  "row" : "E",
+  "column" : 10
+}, {
+  "row" : "B",
+  "column" : 6
+} ]
+
+
+rajada C6 I8 E10 
+Jogada nº1 -> 3 tiros válidos: 3 tiros na água
+{
+  "validShots" : 3,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 0,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 3
+}
+
+[ {
+  "row" : "C",
+  "column" : 6
+}, {
+  "row" : "I",
+  "column" : 8
+}, {
+  "row" : "E",
+  "column" : 10
+} ]
+
+
+rajada C6 I8 E10 
+Jogada nº1 -> 3 tiros válidos: 3 tiros na água
+{
+  "validShots" : 3,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 0,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 3
+}
+
+[ {
+  "row" : "C",
+  "column" : 6
+}, {
+  "row" : "I",
+  "column" : 8
+}, {
+  "row" : "E",
+  "column" : 10
+} ]
+
+
+rajada G5 I1 F5 
+Jogada nº2 -> 3 tiros válidos: 3 tiros na água
+{
+  "validShots" : 3,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 0,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 3
+}
+
+[ {
+  "row" : "G",
+  "column" : 5
+}, {
+  "row" : "I",
+  "column" : 1
+}, {
+  "row" : "F",
+  "column" : 5
+} ]
+
+
+rajada G5 I1 F5 
+Jogada nº2 -> 3 tiros válidos: 3 tiros na água
+{
+  "validShots" : 3,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 0,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 3
+}
+
+[ {
+  "row" : "G",
+  "column" : 5
+}, {
+  "row" : "I",
+  "column" : 1
+}, {
+  "row" : "F",
+  "column" : 5
+} ]
+
+Jogada nº1 -> 3 tiros válidos: 3 tiros na água
+{
+  "validShots" : 3,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 0,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 3
+}
+
+[ {
+  "row" : "A",
+  "column" : 1
+}, {
+  "row" : "B",
+  "column" : 2
+}, {
+  "row" : "C",
+  "column" : 3
+} ]
+
+Jogada nº1 -> 3 tiros válidos: 3 tiros na água
+{
+  "validShots" : 3,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 0,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 3
+}
+
+[ ]
+
+[ {
+  "row" : "A",
+  "column" : 1
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J10 J10 J10 
+Jogada nº1 -> 1 tiro válido: 1 tiro na água, 2 tiros repetidos
+{
+  "validShots" : 1,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 2,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 1
+}
+
+[ {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J9 J10 J10 
+Jogada nº1 -> 2 tiros válidos: 2 tiros na água, 1 tiro repetido
+{
+  "validShots" : 2,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 1,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 2
+}
+
+[ {
+  "row" : "J",
+  "column" : 9
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J10 J10 J10 
+Jogada nº1 -> 1 tiro válido: 1 tiro na água, 2 tiros repetidos
+{
+  "validShots" : 1,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 2,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 1
+}
+
+[ {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J9 J10 J10 
+Jogada nº1 -> 2 tiros válidos: 2 tiros na água, 1 tiro repetido
+{
+  "validShots" : 2,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 1,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 2
+}
+
+[ {
+  "row" : "J",
+  "column" : 9
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J10 J10 J10 
+Jogada nº1 -> 1 tiro válido: 1 tiro na água, 2 tiros repetidos
+{
+  "validShots" : 1,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 2,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 1
+}
+
+[ {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J9 J10 J10 
+Jogada nº1 -> 2 tiros válidos: 2 tiros na água, 1 tiro repetido
+{
+  "validShots" : 2,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 1,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 2
+}
+
+[ {
+  "row" : "J",
+  "column" : 9
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J10 J10 J10 
+Jogada nº1 -> 1 tiro válido: 1 tiro na água, 2 tiros repetidos
+{
+  "validShots" : 1,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 2,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 1
+}
+
+[ {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J9 J10 J10 
+Jogada nº1 -> 2 tiros válidos: 2 tiros na água, 1 tiro repetido
+{
+  "validShots" : 2,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 1,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 2
+}
+
+[ {
+  "row" : "J",
+  "column" : 9
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J10 J10 J10 
+Jogada nº1 -> 1 tiro válido: 1 tiro na água, 2 tiros repetidos
+{
+  "validShots" : 1,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 2,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 1
+}
+
+[ {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J9 J10 J10 
+Jogada nº1 -> 2 tiros válidos: 2 tiros na água, 1 tiro repetido
+{
+  "validShots" : 2,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 1,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 2
+}
+
+[ {
+  "row" : "J",
+  "column" : 9
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J10 J10 J10 
+Jogada nº1 -> 1 tiro válido: 1 tiro na água, 2 tiros repetidos
+{
+  "validShots" : 1,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 2,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 1
+}
+
+[ {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J9 J10 J10 
+Jogada nº1 -> 2 tiros válidos: 2 tiros na água, 1 tiro repetido
+{
+  "validShots" : 2,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 1,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 2
+}
+
+[ {
+  "row" : "J",
+  "column" : 9
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J10 J10 J10 
+Jogada nº1 -> 1 tiro válido: 1 tiro na água, 2 tiros repetidos
+{
+  "validShots" : 1,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 2,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 1
+}
+
+[ {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J9 J10 J10 
+Jogada nº1 -> 2 tiros válidos: 2 tiros na água, 1 tiro repetido
+{
+  "validShots" : 2,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 1,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 2
+}
+
+[ {
+  "row" : "J",
+  "column" : 9
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J10 J10 J10 
+Jogada nº1 -> 1 tiro válido: 1 tiro na água, 2 tiros repetidos
+{
+  "validShots" : 1,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 2,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 1
+}
+
+[ {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J9 J10 J10 
+Jogada nº1 -> 2 tiros válidos: 2 tiros na água, 1 tiro repetido
+{
+  "validShots" : 2,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 1,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 2
+}
+
+[ {
+  "row" : "J",
+  "column" : 9
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J10 J10 J10 
+Jogada nº1 -> 1 tiro válido: 1 tiro na água, 2 tiros repetidos
+{
+  "validShots" : 1,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 2,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 1
+}
+
+[ {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J9 J10 J10 
+Jogada nº1 -> 2 tiros válidos: 2 tiros na água, 1 tiro repetido
+{
+  "validShots" : 2,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 1,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 2
+}
+
+[ {
+  "row" : "J",
+  "column" : 9
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J10 J10 J10 
+Jogada nº1 -> 1 tiro válido: 1 tiro na água, 2 tiros repetidos
+{
+  "validShots" : 1,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 2,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 1
+}
+
+[ {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J9 J10 J10 
+Jogada nº1 -> 2 tiros válidos: 2 tiros na água, 1 tiro repetido
+{
+  "validShots" : 2,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 1,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 2
+}
+
+[ {
+  "row" : "J",
+  "column" : 9
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J10 J10 J10 
+Jogada nº1 -> 1 tiro válido: 1 tiro na água, 2 tiros repetidos
+{
+  "validShots" : 1,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 2,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 1
+}
+
+[ {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J9 J10 J10 
+Jogada nº1 -> 2 tiros válidos: 2 tiros na água, 1 tiro repetido
+{
+  "validShots" : 2,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 1,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 2
+}
+
+[ {
+  "row" : "J",
+  "column" : 9
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J10 J10 J10 
+Jogada nº1 -> 1 tiro válido: 1 tiro na água, 2 tiros repetidos
+{
+  "validShots" : 1,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 2,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 1
+}
+
+[ {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J9 J10 J10 
+Jogada nº1 -> 2 tiros válidos: 2 tiros na água, 1 tiro repetido
+{
+  "validShots" : 2,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 1,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 2
+}
+
+[ {
+  "row" : "J",
+  "column" : 9
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J10 J10 J10 
+Jogada nº1 -> 1 tiro válido: 1 tiro na água, 2 tiros repetidos
+{
+  "validShots" : 1,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 2,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 1
+}
+
+[ {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J9 J10 J10 
+Jogada nº1 -> 2 tiros válidos: 2 tiros na água, 1 tiro repetido
+{
+  "validShots" : 2,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 1,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 2
+}
+
+[ {
+  "row" : "J",
+  "column" : 9
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J10 J10 J10 
+Jogada nº1 -> 1 tiro válido: 1 tiro na água, 2 tiros repetidos
+{
+  "validShots" : 1,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 2,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 1
+}
+
+[ {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J9 J10 J10 
+Jogada nº1 -> 2 tiros válidos: 2 tiros na água, 1 tiro repetido
+{
+  "validShots" : 2,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 1,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 2
+}
+
+[ {
+  "row" : "J",
+  "column" : 9
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J10 J10 J10 
+Jogada nº1 -> 1 tiro válido: 1 tiro na água, 2 tiros repetidos
+{
+  "validShots" : 1,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 2,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 1
+}
+
+[ {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J9 J10 J10 
+Jogada nº1 -> 2 tiros válidos: 2 tiros na água, 1 tiro repetido
+{
+  "validShots" : 2,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 1,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 2
+}
+
+[ {
+  "row" : "J",
+  "column" : 9
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J10 J10 J10 
+Jogada nº1 -> 1 tiro válido: 1 tiro na água, 2 tiros repetidos
+{
+  "validShots" : 1,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 2,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 1
+}
+
+[ {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J9 J10 J10 
+Jogada nº1 -> 2 tiros válidos: 2 tiros na água, 1 tiro repetido
+{
+  "validShots" : 2,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 1,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 2
+}
+
+[ {
+  "row" : "J",
+  "column" : 9
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J10 J10 J10 
+Jogada nº1 -> 1 tiro válido: 1 tiro na água, 2 tiros repetidos
+{
+  "validShots" : 1,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 2,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 1
+}
+
+[ {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J9 J10 J10 
+Jogada nº1 -> 2 tiros válidos: 2 tiros na água, 1 tiro repetido
+{
+  "validShots" : 2,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 1,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 2
+}
+
+[ {
+  "row" : "J",
+  "column" : 9
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J10 J10 J10 
+Jogada nº1 -> 1 tiro válido: 1 tiro na água, 2 tiros repetidos
+{
+  "validShots" : 1,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 2,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 1
+}
+
+[ {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J9 J10 J10 
+Jogada nº1 -> 2 tiros válidos: 2 tiros na água, 1 tiro repetido
+{
+  "validShots" : 2,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 1,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 2
+}
+
+[ {
+  "row" : "J",
+  "column" : 9
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J10 J10 J10 
+Jogada nº1 -> 1 tiro válido: 1 tiro na água, 2 tiros repetidos
+{
+  "validShots" : 1,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 2,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 1
+}
+
+[ {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J9 J10 J10 
+Jogada nº1 -> 2 tiros válidos: 2 tiros na água, 1 tiro repetido
+{
+  "validShots" : 2,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 1,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 2
+}
+
+[ {
+  "row" : "J",
+  "column" : 9
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J10 J10 J10 
+Jogada nº1 -> 1 tiro válido: 1 tiro na água, 2 tiros repetidos
+{
+  "validShots" : 1,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 2,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 1
+}
+
+[ {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J9 J10 J10 
+Jogada nº1 -> 2 tiros válidos: 2 tiros na água, 1 tiro repetido
+{
+  "validShots" : 2,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 1,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 2
+}
+
+[ {
+  "row" : "J",
+  "column" : 9
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J10 J10 J10 
+Jogada nº1 -> 1 tiro válido: 1 tiro na água, 2 tiros repetidos
+{
+  "validShots" : 1,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 2,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 1
+}
+
+[ {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J9 J10 J10 
+Jogada nº1 -> 2 tiros válidos: 2 tiros na água, 1 tiro repetido
+{
+  "validShots" : 2,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 1,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 2
+}
+
+[ {
+  "row" : "J",
+  "column" : 9
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J10 J10 J10 
+Jogada nº1 -> 1 tiro válido: 1 tiro na água, 2 tiros repetidos
+{
+  "validShots" : 1,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 2,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 1
+}
+
+[ {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J9 J10 J10 
+Jogada nº1 -> 2 tiros válidos: 2 tiros na água, 1 tiro repetido
+{
+  "validShots" : 2,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 1,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 2
+}
+
+[ {
+  "row" : "J",
+  "column" : 9
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J10 J10 J10 
+Jogada nº1 -> 1 tiro válido: 1 tiro na água, 2 tiros repetidos
+{
+  "validShots" : 1,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 2,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 1
+}
+
+[ {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J9 J10 J10 
+Jogada nº1 -> 2 tiros válidos: 2 tiros na água, 1 tiro repetido
+{
+  "validShots" : 2,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 1,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 2
+}
+
+[ {
+  "row" : "J",
+  "column" : 9
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J10 J10 J10 
+Jogada nº1 -> 1 tiro válido: 1 tiro na água, 2 tiros repetidos
+{
+  "validShots" : 1,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 2,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 1
+}
+
+[ {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J9 J10 J10 
+Jogada nº1 -> 2 tiros válidos: 2 tiros na água, 1 tiro repetido
+{
+  "validShots" : 2,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 1,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 2
+}
+
+[ {
+  "row" : "J",
+  "column" : 9
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J10 J10 J10 
+Jogada nº1 -> 1 tiro válido: 1 tiro na água, 2 tiros repetidos
+{
+  "validShots" : 1,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 2,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 1
+}
+
+[ {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J9 J10 J10 
+Jogada nº1 -> 2 tiros válidos: 2 tiros na água, 1 tiro repetido
+{
+  "validShots" : 2,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 1,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 2
+}
+
+[ {
+  "row" : "J",
+  "column" : 9
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J10 J10 J10 
+Jogada nº1 -> 1 tiro válido: 1 tiro na água, 2 tiros repetidos
+{
+  "validShots" : 1,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 2,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 1
+}
+
+[ {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J9 J10 J10 
+Jogada nº1 -> 2 tiros válidos: 2 tiros na água, 1 tiro repetido
+{
+  "validShots" : 2,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 1,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 2
+}
+
+[ {
+  "row" : "J",
+  "column" : 9
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J10 J10 J10 
+Jogada nº1 -> 1 tiro válido: 1 tiro na água, 2 tiros repetidos
+{
+  "validShots" : 1,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 2,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 1
+}
+
+[ {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J9 J10 J10 
+Jogada nº1 -> 2 tiros válidos: 2 tiros na água, 1 tiro repetido
+{
+  "validShots" : 2,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 1,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 2
+}
+
+[ {
+  "row" : "J",
+  "column" : 9
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J10 J10 J10 
+Jogada nº1 -> 1 tiro válido: 1 tiro na água, 2 tiros repetidos
+{
+  "validShots" : 1,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 2,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 1
+}
+
+[ {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J9 J10 J10 
+Jogada nº1 -> 2 tiros válidos: 2 tiros na água, 1 tiro repetido
+{
+  "validShots" : 2,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 1,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 2
+}
+
+[ {
+  "row" : "J",
+  "column" : 9
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J10 J10 J10 
+Jogada nº1 -> 1 tiro válido: 1 tiro na água, 2 tiros repetidos
+{
+  "validShots" : 1,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 2,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 1
+}
+
+[ {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J9 J10 J10 
+Jogada nº1 -> 2 tiros válidos: 2 tiros na água, 1 tiro repetido
+{
+  "validShots" : 2,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 1,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 2
+}
+
+[ {
+  "row" : "J",
+  "column" : 9
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J10 J10 J10 
+Jogada nº1 -> 1 tiro válido: 1 tiro na água, 2 tiros repetidos
+{
+  "validShots" : 1,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 2,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 1
+}
+
+[ {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J9 J10 J10 
+Jogada nº1 -> 2 tiros válidos: 2 tiros na água, 1 tiro repetido
+{
+  "validShots" : 2,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 1,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 2
+}
+
+[ {
+  "row" : "J",
+  "column" : 9
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J10 J10 J10 
+Jogada nº1 -> 1 tiro válido: 1 tiro na água, 2 tiros repetidos
+{
+  "validShots" : 1,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 2,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 1
+}
+
+[ {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J9 J10 J10 
+Jogada nº1 -> 2 tiros válidos: 2 tiros na água, 1 tiro repetido
+{
+  "validShots" : 2,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 1,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 2
+}
+
+[ {
+  "row" : "J",
+  "column" : 9
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J10 J10 J10 
+Jogada nº1 -> 1 tiro válido: 1 tiro na água, 2 tiros repetidos
+{
+  "validShots" : 1,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 2,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 1
+}
+
+[ {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+
+rajada J9 J10 J10 
+Jogada nº1 -> 2 tiros válidos: 2 tiros na água, 1 tiro repetido
+{
+  "validShots" : 2,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 1,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 2
+}
+
+[ {
+  "row" : "J",
+  "column" : 9
+}, {
+  "row" : "J",
+  "column" : 10
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+[ {
+  "row" : "A",
+  "column" : 1
+} ]
+
+Jogada nº1 -> 3 tiros válidos: 3 tiros na água
+{
+  "validShots" : 3,
+  "sunkBoats" : [ ],
+  "repeatedShots" : 0,
+  "outsideShots" : 0,
+  "hitsOnBoats" : [ ],
+  "missedShots" : 3
+}
+
+[ {
+  "row" : "A",
+  "column" : 1
+}, {
+  "row" : "B",
+  "column" : 2
+}, {
+  "row" : "J",
+  "column" : 10
+} ]
+
+[INFO] Tests run: 88, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.296 s -- in battleship.GameTest
+[INFO] Running battleship.CompassTest
+[INFO] Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.002 s -- in battleship.CompassTest
+[INFO] Running battleship.FleetTest
+Mockito is currently self-attaching to enable the inline-mock-maker. This will no longer work in future releases of the JDK. Please add Mockito as an agent to your build as described in Mockito's documentation: https://javadoc.io/doc/org.mockito/mockito-core/latest/org.mockito/org/mockito/Mockito.html#0.3
+OpenJDK 64-Bit Server VM warning: Sharing is only supported for boot loader classes because bootstrap classpath has been appended
+WARNING: A Java agent has been loaded dynamically (/root/.m2/repository/net/bytebuddy/byte-buddy-agent/1.17.7/byte-buddy-agent-1.17.7.jar)
+WARNING: If a serviceability tool is in use, please run with -XX:+EnableDynamicAgentLoading to hide this warning
+WARNING: If a serviceability tool is not in use, please run with -Djdk.instrument.traceUsage for more information
+WARNING: Dynamic loading of agents will be disallowed by default in a future release
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.509 s -- in battleship.FleetTest
+[INFO] Running battleship.FrigateTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.014 s -- in battleship.FrigateTest
+[INFO] Running battleship.CaravelTest
+[INFO] Tests run: 7, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in battleship.CaravelTest
+[INFO] Running battleship.IMoveTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.005 s -- in battleship.IMoveTest
+[INFO] Running battleship.CarrackTest
+[INFO] Tests run: 15, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.009 s -- in battleship.CarrackTest
+[INFO] Running battleship.LeaderboardTest
+[INFO] Tests run: 13, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.045 s -- in battleship.LeaderboardTest
+[INFO] Running battleship.PositionTest
+[INFO] Tests run: 24, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.013 s -- in battleship.PositionTest
+[INFO] Running battleship.MoveTest
+[INFO] Tests run: 14, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.017 s -- in battleship.MoveTest
+[INFO] Running battleship.GalleonTest
+[INFO] Tests run: 11, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in battleship.GalleonTest
+[INFO] Running battleship.LongMethodDemoTest
+[INFO] Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in battleship.LongMethodDemoTest
+[INFO] Running battleship.GameClockTest
+[INFO] Tests run: 5, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.006 s -- in battleship.GameClockTest
+[INFO] Running battleship.QualityGateExamples129360Test
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.004 s -- in battleship.QualityGateExamples129360Test
+[INFO] Running battleship.SwitchGateExampleTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.001 s -- in battleship.SwitchGateExampleTest
+[INFO] Running battleship.ShipTest
+[INFO] Tests run: 29, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.007 s -- in battleship.ShipTest
+[INFO] Running battleship.MainTest
+[INFO] Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.036 s -- in battleship.MainTest
+[INFO] Running battleship.TasksTest
+======================= AJUDA DO MENU =========================
+Digite um dos comandos abaixo para interagir com o jogo:
+- gerafrota: Gera uma frota aleatória de navios.
+- lefrota: Permite criar e carregar uma frota personalizada.
+- estado: Mostra o status atual da frota.)
+- mapa: Exibe o mapa da frota.
+- janela: Abre a janela gráfica do tabuleiro.
+- rajada: Realiza uma rajada de disparos.
+- simula: Simula um jogo completo.
+- tiros: Lista os tiros válidos realizados (* = tiro em navio, o = tiro na água)
+- desisto: Encerra o jogo.
+===============================================================
+> 14:47:03.011 [main] INFO battleship.Tasks -- Navio desconhecido!
+14:47:03.018 [main] INFO battleship.Tasks -- Falha na criacao de Barca n A1
+14:47:03.019 [main] INFO battleship.Tasks -- 11 navios adicionados com sucesso!
+[INFO] Tests run: 16, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.035 s -- in battleship.TasksTest
+[INFO] 
+[INFO] Results:
+[INFO] 
+[INFO] Tests run: 289, Failures: 0, Errors: 0, Skipped: 0
+[INFO] 
+[INFO] 
+[INFO] --- jar:3.5.0:jar (default-jar) @ BattleshipGamePlayer ---
+[INFO] Building jar: /workspace/target/BattleshipGamePlayer-2.0.jar
+[INFO] 
+[INFO] --- shade:3.5.0:shade (default) @ BattleshipGamePlayer ---
+[INFO] Including org.openjfx:javafx-controls:jar:21.0.12 in the shaded jar.
+[INFO] Including org.openjfx:javafx-controls:jar:linux-aarch64:21.0.12 in the shaded jar.
+[INFO] Including org.openjfx:javafx-graphics:jar:21.0.12 in the shaded jar.
+[INFO] Including org.openjfx:javafx-graphics:jar:linux-aarch64:21.0.12 in the shaded jar.
+[INFO] Including org.openjfx:javafx-base:jar:21.0.12 in the shaded jar.
+[INFO] Including org.openjfx:javafx-base:jar:linux-aarch64:21.0.12 in the shaded jar.
+[INFO] Including org.springframework.boot:spring-boot-starter-web:jar:3.5.16 in the shaded jar.
+[INFO] Including org.springframework.boot:spring-boot-starter:jar:3.5.16 in the shaded jar.
+[INFO] Including org.springframework.boot:spring-boot:jar:3.5.16 in the shaded jar.
+[INFO] Including org.springframework.boot:spring-boot-autoconfigure:jar:3.5.16 in the shaded jar.
+[INFO] Including org.springframework.boot:spring-boot-starter-logging:jar:3.5.16 in the shaded jar.
+[INFO] Including ch.qos.logback:logback-classic:jar:1.5.34 in the shaded jar.
+[INFO] Including ch.qos.logback:logback-core:jar:1.5.34 in the shaded jar.
+[INFO] Including org.apache.logging.log4j:log4j-to-slf4j:jar:2.24.3 in the shaded jar.
+[INFO] Including org.slf4j:jul-to-slf4j:jar:2.0.18 in the shaded jar.
+[INFO] Including jakarta.annotation:jakarta.annotation-api:jar:2.1.1 in the shaded jar.
+[INFO] Including org.springframework:spring-core:jar:6.2.19 in the shaded jar.
+[INFO] Including org.springframework:spring-jcl:jar:6.2.19 in the shaded jar.
+[INFO] Including org.yaml:snakeyaml:jar:2.4 in the shaded jar.
+[INFO] Including org.springframework.boot:spring-boot-starter-json:jar:3.5.16 in the shaded jar.
+[INFO] Including com.fasterxml.jackson.datatype:jackson-datatype-jdk8:jar:2.21.4 in the shaded jar.
+[INFO] Including com.fasterxml.jackson.datatype:jackson-datatype-jsr310:jar:2.21.4 in the shaded jar.
+[INFO] Including com.fasterxml.jackson.module:jackson-module-parameter-names:jar:2.21.4 in the shaded jar.
+[INFO] Including org.springframework.boot:spring-boot-starter-tomcat:jar:3.5.16 in the shaded jar.
+[INFO] Including org.apache.tomcat.embed:tomcat-embed-core:jar:10.1.55 in the shaded jar.
+[INFO] Including org.apache.tomcat.embed:tomcat-embed-el:jar:10.1.55 in the shaded jar.
+[INFO] Including org.apache.tomcat.embed:tomcat-embed-websocket:jar:10.1.55 in the shaded jar.
+[INFO] Including org.springframework:spring-web:jar:6.2.19 in the shaded jar.
+[INFO] Including org.springframework:spring-beans:jar:6.2.19 in the shaded jar.
+[INFO] Including io.micrometer:micrometer-observation:jar:1.15.12 in the shaded jar.
+[INFO] Including io.micrometer:micrometer-commons:jar:1.15.12 in the shaded jar.
+[INFO] Including org.springframework:spring-webmvc:jar:6.2.19 in the shaded jar.
+[INFO] Including org.springframework:spring-aop:jar:6.2.19 in the shaded jar.
+[INFO] Including org.springframework:spring-context:jar:6.2.19 in the shaded jar.
+[INFO] Including org.springframework:spring-expression:jar:6.2.19 in the shaded jar.
+[INFO] Including org.apache.logging.log4j:log4j-core:jar:2.25.5 in the shaded jar.
+[INFO] Including org.apache.logging.log4j:log4j-api:jar:2.25.5 in the shaded jar.
+[INFO] Including com.fasterxml.jackson.core:jackson-databind:jar:2.18.11 in the shaded jar.
+[INFO] Including com.fasterxml.jackson.core:jackson-annotations:jar:2.18.11 in the shaded jar.
+[INFO] Including com.fasterxml.jackson.core:jackson-core:jar:2.18.11 in the shaded jar.
+[INFO] Including io.qameta.allure:allure-java-commons-test:jar:2.31.0 in the shaded jar.
+[INFO] Including commons-io:commons-io:jar:2.20.0 in the shaded jar.
+[INFO] Including io.github.benas:random-beans:jar:3.9.0 in the shaded jar.
+[INFO] Including io.github.classgraph:classgraph:jar:4.6.18 in the shaded jar.
+[INFO] Including io.qameta.allure:allure-java-commons:jar:2.31.0 in the shaded jar.
+[INFO] Including org.slf4j:slf4j-api:jar:2.0.17 in the shaded jar.
+[INFO] Including io.qameta.allure:allure-model:jar:2.31.0 in the shaded jar.
+[INFO] Including org.jetbrains:annotations:jar:26.1.0 in the shaded jar.
+[INFO] Including org.apache.commons:commons-lang3:jar:3.18.0 in the shaded jar.
+[INFO] Including com.opencsv:opencsv:jar:5.12.0 in the shaded jar.
+[INFO] Including org.apache.commons:commons-text:jar:1.13.1 in the shaded jar.
+[INFO] Including commons-beanutils:commons-beanutils:jar:1.11.0 in the shaded jar.
+[INFO] Including commons-logging:commons-logging:jar:1.3.5 in the shaded jar.
+[INFO] Including commons-collections:commons-collections:jar:3.2.2 in the shaded jar.
+[INFO] Including org.apache.commons:commons-collections4:jar:4.5.0 in the shaded jar.
+[INFO] Including org.objenesis:objenesis:jar:3.3 in the shaded jar.
+[WARNING] Discovered module-info.class. Shading will break its strong encapsulation.
+[WARNING] Discovered module-info.class. Shading will break its strong encapsulation.
+[WARNING] Discovered module-info.class. Shading will break its strong encapsulation.
+[WARNING] Discovered module-info.class. Shading will break its strong encapsulation.
+[WARNING] Discovered module-info.class. Shading will break its strong encapsulation.
+[WARNING] Discovered module-info.class. Shading will break its strong encapsulation.
+[WARNING] Discovered module-info.class. Shading will break its strong encapsulation.
+[WARNING] Discovered module-info.class. Shading will break its strong encapsulation.
+[WARNING] Discovered module-info.class. Shading will break its strong encapsulation.
+[WARNING] Discovered module-info.class. Shading will break its strong encapsulation.
+[WARNING] Discovered module-info.class. Shading will break its strong encapsulation.
+[WARNING] Discovered module-info.class. Shading will break its strong encapsulation.
+[WARNING] Discovered module-info.class. Shading will break its strong encapsulation.
+[WARNING] jackson-datatype-jdk8-2.21.4.jar, jackson-datatype-jsr310-2.21.4.jar, jackson-module-parameter-names-2.21.4.jar define 1 overlapping resource: 
+[WARNING]   - META-INF/services/com.fasterxml.jackson.databind.Module
+[WARNING] spring-boot-3.5.16.jar, spring-boot-autoconfigure-3.5.16.jar define 2 overlapping resources: 
+[WARNING]   - META-INF/additional-spring-configuration-metadata.json
+[WARNING]   - META-INF/spring-configuration-metadata.json
+[WARNING] log4j-core-2.25.5.jar, spring-boot-3.5.16.jar define 1 overlapping resource: 
+[WARNING]   - META-INF/org/apache/logging/log4j/core/config/plugins/Log4j2Plugins.dat
+[WARNING] spring-aop-6.2.19.jar, spring-beans-6.2.19.jar, spring-boot-3.5.16.jar, spring-boot-autoconfigure-3.5.16.jar, spring-context-6.2.19.jar, spring-core-6.2.19.jar, spring-web-6.2.19.jar define 1 overlapping resource: 
+[WARNING]   - META-INF/spring/aot.factories
+[WARNING] spring-core-6.2.19.jar, spring-web-6.2.19.jar define 1 overlapping resource: 
+[WARNING]   - META-INF/services/reactor.blockhound.integration.BlockHoundIntegration
+[WARNING] commons-logging-1.3.5.jar, spring-jcl-6.2.19.jar define 4 overlapping classes: 
+[WARNING]   - org.apache.commons.logging.Log
+[WARNING]   - org.apache.commons.logging.LogFactory
+[WARNING]   - org.apache.commons.logging.impl.NoOpLog
+[WARNING]   - org.apache.commons.logging.impl.SimpleLog
+[WARNING] annotations-26.1.0.jar, classgraph-4.6.18.jar, commons-beanutils-1.11.0.jar, commons-collections4-4.5.0.jar, commons-io-2.20.0.jar, commons-lang3-3.18.0.jar, commons-logging-1.3.5.jar, commons-text-1.13.1.jar, jackson-core-2.18.11.jar, jackson-databind-2.18.11.jar, jackson-datatype-jdk8-2.21.4.jar, jackson-datatype-jsr310-2.21.4.jar, jackson-module-parameter-names-2.21.4.jar, jul-to-slf4j-2.0.18.jar, slf4j-api-2.0.17.jar, snakeyaml-2.4.jar define 1 overlapping classes: 
+[WARNING]   - META-INF.versions.9.module-info
+[WARNING] spring-aop-6.2.19.jar, spring-beans-6.2.19.jar, spring-context-6.2.19.jar, spring-core-6.2.19.jar, spring-expression-6.2.19.jar, spring-jcl-6.2.19.jar, spring-web-6.2.19.jar, spring-webmvc-6.2.19.jar define 2 overlapping resources: 
+[WARNING]   - META-INF/license.txt
+[WARNING]   - META-INF/notice.txt
+[WARNING] BattleshipGamePlayer-2.0.jar, allure-java-commons-2.31.0.jar, allure-java-commons-test-2.31.0.jar, allure-model-2.31.0.jar, annotations-26.1.0.jar, classgraph-4.6.18.jar, commons-beanutils-1.11.0.jar, commons-collections-3.2.2.jar, commons-collections4-4.5.0.jar, commons-io-2.20.0.jar, commons-lang3-3.18.0.jar, commons-logging-1.3.5.jar, commons-text-1.13.1.jar, jackson-annotations-2.18.11.jar, jackson-core-2.18.11.jar, jackson-databind-2.18.11.jar, jackson-datatype-jdk8-2.21.4.jar, jackson-datatype-jsr310-2.21.4.jar, jackson-module-parameter-names-2.21.4.jar, jakarta.annotation-api-2.1.1.jar, javafx-base-21.0.12-linux-aarch64.jar, javafx-base-21.0.12.jar, javafx-controls-21.0.12-linux-aarch64.jar, javafx-controls-21.0.12.jar, javafx-graphics-21.0.12-linux-aarch64.jar, javafx-graphics-21.0.12.jar, jul-to-slf4j-2.0.18.jar, log4j-api-2.25.5.jar, log4j-core-2.25.5.jar, log4j-to-slf4j-2.24.3.jar, logback-classic-1.5.34.jar, logback-core-1.5.34.jar, micrometer-commons-1.15.12.jar, micrometer-observation-1.15.12.jar, objenesis-3.3.jar, opencsv-5.12.0.jar, random-beans-3.9.0.jar, slf4j-api-2.0.17.jar, snakeyaml-2.4.jar, spring-aop-6.2.19.jar, spring-beans-6.2.19.jar, spring-boot-3.5.16.jar, spring-boot-autoconfigure-3.5.16.jar, spring-boot-starter-3.5.16.jar, spring-boot-starter-json-3.5.16.jar, spring-boot-starter-logging-3.5.16.jar, spring-boot-starter-tomcat-3.5.16.jar, spring-boot-starter-web-3.5.16.jar, spring-context-6.2.19.jar, spring-core-6.2.19.jar, spring-expression-6.2.19.jar, spring-jcl-6.2.19.jar, spring-web-6.2.19.jar, spring-webmvc-6.2.19.jar, tomcat-embed-core-10.1.55.jar, tomcat-embed-el-10.1.55.jar, tomcat-embed-websocket-10.1.55.jar define 1 overlapping resource: 
+[WARNING]   - META-INF/MANIFEST.MF
+[WARNING] log4j-api-2.25.5.jar, log4j-core-2.25.5.jar, log4j-to-slf4j-2.24.3.jar define 1 overlapping resource: 
+[WARNING]   - META-INF/DEPENDENCIES
+[WARNING] allure-java-commons-2.31.0.jar, jackson-core-2.18.11.jar define 3 overlapping resources: 
+[WARNING]   - META-INF/FastDoubleParser-LICENSE
+[WARNING]   - META-INF/maven/com.fasterxml.jackson.core/jackson-core/pom.properties
+[WARNING]   - META-INF/maven/com.fasterxml.jackson.core/jackson-core/pom.xml
+[WARNING] spring-aop-6.2.19.jar, spring-boot-3.5.16.jar, spring-boot-autoconfigure-3.5.16.jar define 1 overlapping resource: 
+[WARNING]   - META-INF/spring.factories
+[WARNING] logback-classic-1.5.34.jar, spring-web-6.2.19.jar, tomcat-embed-websocket-10.1.55.jar define 1 overlapping resource: 
+[WARNING]   - META-INF/services/jakarta.servlet.ServletContainerInitializer
+[WARNING] spring-aop-6.2.19.jar, spring-beans-6.2.19.jar, spring-context-6.2.19.jar, spring-webmvc-6.2.19.jar define 3 overlapping resources: 
+[WARNING]   - META-INF/spring.handlers
+[WARNING]   - META-INF/spring.schemas
+[WARNING]   - META-INF/spring.tooling
+[WARNING] log4j-api-2.25.5.jar, spring-boot-3.5.16.jar define 1 overlapping resource: 
+[WARNING]   - META-INF/services/org.apache.logging.log4j.util.PropertySource
+[WARNING] log4j-core-2.25.5.jar, log4j-to-slf4j-2.24.3.jar define 1 overlapping resource: 
+[WARNING]   - META-INF/services/org.apache.logging.log4j.spi.Provider
+[WARNING] commons-beanutils-1.11.0.jar, commons-collections-3.2.2.jar, commons-collections4-4.5.0.jar, commons-io-2.20.0.jar, commons-lang3-3.18.0.jar, commons-logging-1.3.5.jar, commons-text-1.13.1.jar, spring-boot-3.5.16.jar, spring-boot-autoconfigure-3.5.16.jar, spring-boot-starter-3.5.16.jar, spring-boot-starter-json-3.5.16.jar, spring-boot-starter-logging-3.5.16.jar, spring-boot-starter-tomcat-3.5.16.jar, spring-boot-starter-web-3.5.16.jar define 1 overlapping resource: 
+[WARNING]   - META-INF/NOTICE.txt
+[WARNING] allure-java-commons-2.31.0.jar, jackson-annotations-2.18.11.jar, jackson-core-2.18.11.jar, jackson-databind-2.18.11.jar, jackson-datatype-jdk8-2.21.4.jar, jackson-datatype-jsr310-2.21.4.jar, jackson-module-parameter-names-2.21.4.jar, log4j-api-2.25.5.jar, log4j-core-2.25.5.jar, log4j-to-slf4j-2.24.3.jar, micrometer-commons-1.15.12.jar, micrometer-observation-1.15.12.jar, objenesis-3.3.jar, tomcat-embed-core-10.1.55.jar, tomcat-embed-el-10.1.55.jar, tomcat-embed-websocket-10.1.55.jar define 2 overlapping resources: 
+[WARNING]   - META-INF/LICENSE
+[WARNING]   - META-INF/NOTICE
+[WARNING] allure-java-commons-2.31.0.jar, jackson-annotations-2.18.11.jar define 2 overlapping resources: 
+[WARNING]   - META-INF/maven/com.fasterxml.jackson.core/jackson-annotations/pom.properties
+[WARNING]   - META-INF/maven/com.fasterxml.jackson.core/jackson-annotations/pom.xml
+[WARNING] allure-java-commons-2.31.0.jar, jackson-databind-2.18.11.jar define 2 overlapping resources: 
+[WARNING]   - META-INF/maven/com.fasterxml.jackson.core/jackson-databind/pom.properties
+[WARNING]   - META-INF/maven/com.fasterxml.jackson.core/jackson-databind/pom.xml
+[WARNING] commons-beanutils-1.11.0.jar, commons-collections-3.2.2.jar, commons-collections4-4.5.0.jar, commons-io-2.20.0.jar, commons-lang3-3.18.0.jar, commons-logging-1.3.5.jar, commons-text-1.13.1.jar, jul-to-slf4j-2.0.18.jar, slf4j-api-2.0.17.jar, spring-boot-3.5.16.jar, spring-boot-autoconfigure-3.5.16.jar, spring-boot-starter-3.5.16.jar, spring-boot-starter-json-3.5.16.jar, spring-boot-starter-logging-3.5.16.jar, spring-boot-starter-tomcat-3.5.16.jar, spring-boot-starter-web-3.5.16.jar define 1 overlapping resource: 
+[WARNING]   - META-INF/LICENSE.txt
+[WARNING] spring-web-6.2.19.jar, tomcat-embed-el-10.1.55.jar, tomcat-embed-websocket-10.1.55.jar define 1 overlapping resource: 
+[WARNING]   - META-INF/web-fragment.xml
+[WARNING] maven-shade-plugin has detected that some files are
+[WARNING] present in two or more JARs. When this happens, only one
+[WARNING] single version of the file is copied to the uber jar.
+[WARNING] Usually this is not harmful and you can skip these warnings,
+[WARNING] otherwise try to manually exclude artifacts based on
+[WARNING] mvn dependency:tree -Ddetail=true and the above output.
+[WARNING] See https://maven.apache.org/plugins/maven-shade-plugin/
+[INFO] Replacing original artifact with shaded artifact.
+[INFO] Replacing /workspace/target/BattleshipGamePlayer-2.0.jar with /workspace/target/BattleshipGamePlayer-2.0-shaded.jar
+[INFO] ------------------------------------------------------------------------
+[INFO] BUILD SUCCESS
+[INFO] ------------------------------------------------------------------------
+[INFO] Total time:  17.901 s
+[INFO] Finished at: 2026-12-13T14:47:07Z
+[INFO] ------------------------------------------------------------------------
