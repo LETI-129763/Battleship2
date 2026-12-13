@@ -1,0 +1,326 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang=""><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Tasks.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">BattleshipGame</a> &gt; <a href="index.source.html" class="el_package">battleship</a> &gt; <span class="el_source">Tasks.java</span></div><h1>Tasks.java</h1><pre class="source lang-java linenums">package battleship;
+
+import battleship.ui.BoardSnapshot;
+import battleship.ui.BoardWindow;
+
+import java.util.Scanner;
+import java.io.IOException;
+
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import org.jetbrains.annotations.NotNull;
+
+/**
+ * The type Tasks.
+ */
+<span class="nc" id="L16">public class Tasks {</span>
+	/**
+	 * The constant LOGGER.
+	 */
+<span class="fc" id="L20">	private static final Logger LOGGER = LogManager.getLogger();</span>
+
+	/**
+	 * The constant GOODBYE_MESSAGE.
+	 */
+	private static final String GOODBYE_MESSAGE = &quot;Bons ventos!&quot;;
+
+	/**
+	 * Strings to be used by the user
+	 */
+	private static final String AJUDA = &quot;ajuda&quot;;
+	private static final String GERAFROTA = &quot;gerafrota&quot;;
+	private static final String LEFROTA = &quot;lefrota&quot;;
+	private static final String DESISTIR = &quot;desisto&quot;;
+	private static final String RAJADA = &quot;rajada&quot;;
+	private static final String TIROS = &quot;tiros&quot;;
+	private static final String MAPA = &quot;mapa&quot;;
+	private static final String STATUS = &quot;estado&quot;;
+	private static final String SIMULA = &quot;simula&quot;;
+	private static final String JANELA = &quot;janela&quot;;
+
+	/**
+	 * This task also tests the fighting element of a round of three shots
+	 */
+	public static void menu() {
+		try {
+<span class="fc" id="L46">			runMenu();</span>
+		} finally {
+<span class="fc" id="L48">			BoardWindow.shutdown();</span>
+		}
+<span class="fc" id="L50">	}</span>
+
+	/** Reads console commands and applies them on the command thread. */
+	private static void runMenu() {
+<span class="fc" id="L54">		IFleet myFleet = null;</span>
+<span class="fc" id="L55">		IGame game = null;</span>
+<span class="fc" id="L56">		GameClock clock = new GameClock(); // STOPWATCH</span>
+<span class="fc" id="L57">		LeaderboardService leaderboard = new Leaderboard();</span>
+<span class="fc" id="L58">		String playerName = &quot;&quot;;</span>
+<span class="fc" id="L59">		int totalShots = 0;</span>
+
+<span class="fc" id="L61">		menuHelp();</span>
+
+<span class="fc" id="L63">		System.out.print(&quot;&gt; &quot;);</span>
+<span class="fc" id="L64">		Scanner in = new Scanner(System.in);</span>
+<span class="fc" id="L65">		String command = in.next();</span>
+<span class="fc bfc" id="L66" title="All 2 branches covered.">		while (!command.equals(DESISTIR)) {</span>
+
+<span class="fc bfc" id="L68" title="All 10 branches covered.">			switch (command) {</span>
+				case GERAFROTA:
+<span class="fc" id="L70">					totalShots = 0;</span>
+<span class="fc" id="L71">					myFleet = Fleet.createRandom();</span>
+<span class="fc" id="L72">					game = startNewGame(myFleet, clock);</span>
+<span class="fc" id="L73">					break;</span>
+				case LEFROTA:
+<span class="fc" id="L75">					totalShots = 0;</span>
+<span class="fc" id="L76">					myFleet = buildFleet(in);</span>
+<span class="fc" id="L77">					game = startNewGame(myFleet, clock);</span>
+<span class="fc" id="L78">					break;</span>
+				case JANELA:
+<span class="fc bfc" id="L80" title="All 2 branches covered.">					if (game == null) {</span>
+<span class="fc" id="L81">						System.out.println(&quot;Crie primeiro uma frota com gerafrota ou lefrota.&quot;);</span>
+					} else {
+						try {
+<span class="nc" id="L84">							BoardWindow.show(BoardSnapshot.from(game));</span>
+<span class="fc" id="L85">						} catch (IllegalStateException e) {</span>
+<span class="fc" id="L86">							System.out.println(&quot;Não foi possível abrir a janela: &quot; + e.getMessage());</span>
+<span class="pc bpc" id="L87" title="1 of 2 branches missed.">							if (e.getCause() != null) {</span>
+<span class="nc" id="L88">								LOGGER.error(&quot;Falha ao abrir a janela do tabuleiro&quot;, e);</span>
+							}
+<span class="nc" id="L90">						}</span>
+					}
+<span class="fc" id="L92">					break;</span>
+				case STATUS:
+<span class="fc bfc" id="L94" title="All 2 branches covered.">					if (myFleet != null)</span>
+<span class="fc" id="L95">						myFleet.printStatus();</span>
+					break;
+				case MAPA:
+<span class="fc bfc" id="L98" title="All 2 branches covered.">					if (myFleet != null)</span>
+<span class="fc" id="L99">						game.printMyBoard(BoardDisplayOptions.FLEET_WITH_LEGEND);</span>
+					break;
+				case RAJADA:
+<span class="fc bfc" id="L102" title="All 2 branches covered.">					if (game != null) {</span>
+<span class="fc" id="L103">						long ms = clock.endMove(); // STOPWATCH</span>
+<span class="fc" id="L104">						game.readEnemyFire(in);</span>
+<span class="fc" id="L105">						totalShots += Game.NUMBER_SHOTS;</span>
+
+<span class="fc" id="L107">						System.out.println(&quot;Tempo da jogada: &quot; + GameClock.format(ms)); // STOPWATCH</span>
+<span class="fc" id="L108">						myFleet.printStatus();</span>
+<span class="fc" id="L109">						game.printMyBoard(BoardDisplayOptions.SHOTS_WITHOUT_LEGEND);</span>
+<span class="fc" id="L110">						updateBoardWindow(game);</span>
+
+<span class="pc bpc" id="L112" title="1 of 2 branches missed.">						if (game.getRemainingShips() == 0) {</span>
+<span class="nc" id="L113">							clock.endGame(); // STOPWATCH</span>
+<span class="nc" id="L114">							System.out.println(clock.summary()); // STOPWATCH</span>
+<span class="nc" id="L115">							game.over();</span>
+<span class="nc" id="L116">							BoardWindow.shutdown();</span>
+
+<span class="nc" id="L118">							System.out.println(&quot;Total shots: &quot; + totalShots);</span>
+<span class="nc" id="L119">							playerName = readPlayerName(in);</span>
+
+							try {
+<span class="nc" id="L122">								leaderboard.saveResult(playerName, totalShots);</span>
+<span class="nc" id="L123">								System.out.println(&quot;Result saved successfully.&quot;);</span>
+<span class="nc" id="L124">							} catch (IOException e) {</span>
+<span class="nc" id="L125">								System.out.println(&quot;Could not save result: &quot; + e.getMessage());</span>
+<span class="nc" id="L126">							}</span>
+
+							try {
+<span class="nc" id="L129">								leaderboard.printTop5();</span>
+<span class="nc" id="L130">							} catch (IOException e) {</span>
+<span class="nc" id="L131">								System.out.println(&quot;Could not display leaderboard: &quot; + e.getMessage());</span>
+<span class="nc" id="L132">							}</span>
+
+<span class="nc" id="L134">							System.exit(0);</span>
+						}
+<span class="fc" id="L136">						clock.startMove(); // STOPWATCH: começa a contar a rajada seguinte</span>
+<span class="fc" id="L137">					}</span>
+					break;
+				case SIMULA:
+<span class="pc bpc" id="L140" title="1 of 2 branches missed.">					if (game != null) {</span>
+<span class="nc bnc" id="L141" title="All 2 branches missed.">						while (game.getRemainingShips() &gt; 0){</span>
+<span class="nc" id="L142">							game.randomEnemyFire();</span>
+<span class="nc" id="L143">							myFleet.printStatus();</span>
+<span class="nc" id="L144">							game.printMyBoard(BoardDisplayOptions.SHOTS_WITHOUT_LEGEND);</span>
+<span class="nc" id="L145">							updateBoardWindow(game);</span>
+							try {
+<span class="nc" id="L147">								Thread.sleep(3000);</span>
+<span class="nc" id="L148">							} catch (InterruptedException e) {</span>
+<span class="nc" id="L149">								Thread.currentThread().interrupt(); // Best practice: restore interrupt status</span>
+<span class="nc" id="L150">							}</span>
+						}
+
+<span class="nc bnc" id="L153" title="All 2 branches missed.">						if (game.getRemainingShips() == 0) {</span>
+<span class="nc" id="L154">							game.over();</span>
+<span class="nc" id="L155">							BoardWindow.shutdown();</span>
+<span class="nc" id="L156">							System.exit(0);</span>
+						}
+					}
+					break;
+				case TIROS:
+<span class="fc bfc" id="L161" title="All 2 branches covered.">					if (game != null)</span>
+<span class="fc" id="L162">						game.printMyBoard(BoardDisplayOptions.SHOTS_WITH_LEGEND);</span>
+					break;
+                case AJUDA:
+<span class="fc" id="L165">                    menuHelp();</span>
+<span class="fc" id="L166">                    break;</span>
+				default:
+<span class="fc" id="L168">					System.out.println(&quot;Que comando é esse??? Repete ...&quot;);</span>
+			}
+<span class="fc" id="L170">			System.out.print(&quot;&gt; &quot;);</span>
+<span class="fc" id="L171">			command = in.next();</span>
+		}
+<span class="fc" id="L173">		System.out.println(GOODBYE_MESSAGE);</span>
+<span class="fc" id="L174">	}</span>
+
+	private static IGame startNewGame(IFleet fleet, GameClock clock) {
+<span class="fc" id="L177">		IGame game = new Game(fleet);</span>
+<span class="fc" id="L178">		clock.startGame(); // STOPWATCH</span>
+<span class="fc" id="L179">		game.printMyBoard(BoardDisplayOptions.FLEET_WITH_LEGEND);</span>
+<span class="fc" id="L180">		updateBoardWindow(game);</span>
+<span class="fc" id="L181">		return game;</span>
+	}
+
+	private static String readPlayerName(Scanner in) {
+
+		String playerName;
+
+		do {
+<span class="fc" id="L189">			System.out.print(&quot;Enter player name: &quot;);</span>
+<span class="fc" id="L190">			playerName = in.nextLine().trim();</span>
+
+<span class="fc bfc" id="L192" title="All 2 branches covered.">			if (playerName.isEmpty()) {</span>
+<span class="fc" id="L193">				System.out.println(&quot;Player name cannot be empty.&quot;);</span>
+			}
+<span class="fc bfc" id="L195" title="All 2 branches covered.">		} while (playerName.isEmpty());</span>
+
+<span class="fc" id="L197">		return playerName;</span>
+	}
+
+	/**
+	 * Copies the game state on the command thread for an open graphical window.
+	 *
+	 * @param game current game to display
+	 */
+	private static void updateBoardWindow(IGame game) {
+<span class="pc bpc" id="L206" title="1 of 2 branches missed.">		if (BoardWindow.isOpen()) {</span>
+<span class="nc" id="L207">			BoardWindow.update(BoardSnapshot.from(game));</span>
+		}
+<span class="fc" id="L209">	}</span>
+
+	/**
+	 * This function provides help information about the menu commands.
+	 */
+	public static void menuHelp() {
+<span class="fc" id="L215">		System.out.println(&quot;======================= AJUDA DO MENU =========================&quot;);</span>
+<span class="fc" id="L216">		System.out.println(&quot;Digite um dos comandos abaixo para interagir com o jogo:&quot;);</span>
+<span class="fc" id="L217">		System.out.println(&quot;- &quot; + GERAFROTA + &quot;: Gera uma frota aleatória de navios.&quot;);</span>
+<span class="fc" id="L218">		System.out.println(&quot;- &quot; + LEFROTA + &quot;: Permite criar e carregar uma frota personalizada.&quot;);</span>
+<span class="fc" id="L219">		System.out.println(&quot;- &quot; + STATUS + &quot;: Mostra o status atual da frota.)&quot;);</span>
+<span class="fc" id="L220">		System.out.println(&quot;- &quot; + MAPA + &quot;: Exibe o mapa da frota.&quot;);</span>
+<span class="fc" id="L221">		System.out.println(&quot;- &quot; + JANELA + &quot;: Abre a janela gráfica do tabuleiro.&quot;);</span>
+<span class="fc" id="L222">		System.out.println(&quot;- &quot; + RAJADA + &quot;: Realiza uma rajada de disparos.&quot;);</span>
+<span class="fc" id="L223">		System.out.println(&quot;- &quot; + SIMULA + &quot;: Simula um jogo completo.&quot;);</span>
+<span class="fc" id="L224">		System.out.println(&quot;- &quot; + TIROS + &quot;: Lista os tiros válidos realizados (* = tiro em navio, o = tiro na água)&quot;);</span>
+<span class="fc" id="L225">		System.out.println(&quot;- &quot; + DESISTIR + &quot;: Encerra o jogo.&quot;);</span>
+<span class="fc" id="L226">		System.out.println(&quot;===============================================================&quot;);</span>
+<span class="fc" id="L227">	}</span>
+	/**
+	 * This operation allows the build up of a fleet, given user data
+	 *
+	 * @param in The scanner to read from
+	 * @return The fleet that has been built
+	 */
+	public static Fleet buildFleet(Scanner in) {
+
+<span class="fc bfc" id="L236" title="All 2 branches covered.">		assert in != null;</span>
+
+<span class="fc" id="L238">		Fleet fleet = new Fleet();</span>
+<span class="fc" id="L239">		int shipsAdded = 0;</span>
+<span class="fc bfc" id="L240" title="All 2 branches covered.">		while (shipsAdded &lt; Fleet.FLEET_SIZE) {</span>
+<span class="fc" id="L241">			IShip ship = readShip(in);</span>
+<span class="fc bfc" id="L242" title="All 2 branches covered.">			if (ship != null) {</span>
+<span class="fc" id="L243">				boolean success = fleet.addShip(ship);</span>
+<span class="fc bfc" id="L244" title="All 2 branches covered.">				if (success)</span>
+<span class="fc" id="L245">					shipsAdded++;</span>
+				else
+<span class="fc" id="L247">					LOGGER.info(&quot;Falha na criacao de {} {} {}&quot;, ship.getCategory(), ship.getBearing(), ship.getPosition());</span>
+<span class="fc" id="L248">			} else {</span>
+<span class="fc" id="L249">				LOGGER.info(&quot;Navio desconhecido!&quot;);</span>
+			}
+<span class="fc" id="L251">		}</span>
+<span class="fc" id="L252">		LOGGER.info(&quot;{} navios adicionados com sucesso!&quot;, shipsAdded);</span>
+<span class="fc" id="L253">		return fleet;</span>
+	}
+
+	/**
+	 * This operation reads data about a ship, build it and returns it
+	 *
+	 * @param in The scanner to read from
+	 * @return The created ship based on the data that has been read
+	 */
+	public static Ship readShip(Scanner in) {
+
+<span class="fc bfc" id="L264" title="All 2 branches covered.">		assert in != null;</span>
+
+<span class="fc" id="L266">		String shipKind = in.next();</span>
+<span class="fc" id="L267">		Position pos = readPosition(in);</span>
+<span class="fc" id="L268">		Compass bearing = Compass.charToCompass(in.next().charAt(0));</span>
+<span class="fc" id="L269">		return Ship.buildShip(shipKind, bearing, pos);</span>
+	}
+
+	/**
+	 * This operation allows reading a position in the map
+	 *
+	 * @param in The scanner to read from
+	 * @return The position that has been read
+	 */
+	public static Position readPosition(Scanner in) {
+
+<span class="fc bfc" id="L280" title="All 2 branches covered.">		assert in != null;</span>
+
+<span class="fc" id="L282">		int row = in.nextInt();</span>
+<span class="fc" id="L283">		int column = in.nextInt();</span>
+<span class="fc" id="L284">		return new Position(row, column);</span>
+	}
+
+	/**
+	 * This operation allows reading a position in the map
+	 *
+	 * @param in The scanner to read from
+	 * @return The classic position that has been read
+	 */
+	public static IPosition readClassicPosition(@NotNull Scanner in) {
+		// Verifica se ainda há tokens disponíveis
+<span class="fc bfc" id="L295" title="All 2 branches covered.">		if (!in.hasNext()) {</span>
+<span class="fc" id="L296">			throw new IllegalArgumentException(&quot;Nenhuma posição válida encontrada!&quot;);</span>
+		}
+
+<span class="fc" id="L299">		String part1 = in.next(); // Primeiro token</span>
+<span class="fc" id="L300">		String part2 = null;</span>
+
+<span class="fc bfc" id="L302" title="All 2 branches covered.">		if (in.hasNextInt()) {</span>
+<span class="fc" id="L303">			part2 = in.next(); // Segundo token, se disponível</span>
+		}
+
+<span class="fc bfc" id="L306" title="All 2 branches covered.">		String input = (part2 != null) ? part1 + part2 : part1;</span>
+
+		// Normalizar o input para tratar letras maiúsculas e minúsculas
+<span class="fc" id="L309">		input = input.toUpperCase();</span>
+
+		// Verificar os dois formatos possíveis: compactos e com espaço
+<span class="fc bfc" id="L312" title="All 2 branches covered.">		if (input.matches(&quot;[A-Z]\\d+&quot;)) {</span>
+<span class="fc" id="L313">			char column = input.charAt(0); // Extrair a coluna</span>
+<span class="fc" id="L314">			int row = Integer.parseInt(input.substring(1)); // Extrair a linha</span>
+<span class="fc" id="L315">			return new Position(column, row);</span>
+<span class="pc bpc" id="L316" title="1 of 6 branches missed.">		} else if (part2 != null &amp;&amp; part1.matches(&quot;[A-Z]&quot;) &amp;&amp; part2.matches(&quot;\\d+&quot;)) {</span>
+<span class="nc" id="L317">			char column = part1.charAt(0); // Extrair a coluna</span>
+<span class="nc" id="L318">			int row = Integer.parseInt(part2); // Extrair a linha</span>
+<span class="nc" id="L319">			return new Position(column, row);</span>
+		} else {
+<span class="fc" id="L321">			throw new IllegalArgumentException(&quot;Formato inválido. Use 'A3', 'A 3' ou similar.&quot;);</span>
+		}
+	}
+
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>
