@@ -1,7 +1,7 @@
 # ⚓ Battleship 2.0
 
-![Build Status](https://img.shields.io/badge/build-passing-brightgreen)
-![Java Version](https://img.shields.io/badge/Java-17%2B-blue)
+[![CI/CD](https://github.com/LETI-129763/Battleship2/actions/workflows/completeWorkflow.yaml/badge.svg)](https://github.com/LETI-129763/Battleship2/actions/workflows/completeWorkflow.yaml)
+![Java Version](https://img.shields.io/badge/Java-21-blue)
 ![License](https://img.shields.io/badge/license-MIT-green)
 
 > A modern take on the classic naval warfare game, designed for the XVII century setting with updated software engineering patterns.
@@ -151,18 +151,18 @@ docker stop battleship-game
 
 ### D.3 — Publicar através do GitHub Actions
 
-O workflow [Build and publish Docker image](.github/workflows/docker-publish.yml)
-é executado em pushes e pull requests para `master`, o ramo principal deste
-repositório. Também permite execução manual em **Actions → Build and publish
-Docker image → Run workflow**.
+A pipeline [Ficha 6 — Complete CI/CD](.github/workflows/completeWorkflow.yaml)
+é executada em pushes para `master` e permite execução manual nesse ramo.
+O [workflow Docker anterior](.github/workflows/docker-publish.yml) mantém
+a validação nos pull requests e por execução manual, sem publicar imagens.
 
 O workflow gera o JAR, executa os testes unitários, constrói a imagem e
 testa o endpoint `/register` num contentor. Num push para `master` ou numa
 execução manual nesse ramo, publica no Docker Hub as tags:
 
 ```text
-UTILIZADOR_DOCKERHUB/battleship-game:latest
-UTILIZADOR_DOCKERHUB/battleship-game:sha-COMMIT
+leti129763/battleship-game:latest
+leti129763/battleship-game:sha-COMMIT
 ```
 
 São publicadas variantes `linux/amd64` e `linux/arm64`, para os membros com
@@ -173,12 +173,12 @@ Referência: [documentação oficial Docker para GitHub Actions](https://docs.do
 
 ### D.4 — Executar a imagem publicada (todos os membros)
 
-Depois da primeira publicação bem-sucedida, cada membro deve substituir
-`UTILIZADOR_DOCKERHUB` pelo nome da conta do grupo e executar:
+Imagem pública confirmada: [leti129763/battleship-game](https://hub.docker.com/r/leti129763/battleship-game).
+Cada membro deve executar e guardar a sua própria evidência:
 
 ```bash
-docker pull UTILIZADOR_DOCKERHUB/battleship-game:latest
-docker run --rm -d --name battleship-game -p 127.0.0.1:18080:8080 UTILIZADOR_DOCKERHUB/battleship-game:latest
+docker pull leti129763/battleship-game:latest
+docker run --rm -d --name battleship-game -p 127.0.0.1:18080:8080 leti129763/battleship-game:latest
 docker logs battleship-game
 ```
 
@@ -221,8 +221,8 @@ Hits are calculated based on the intersection of the shot vector and the ship's 
 ---
 
 ## 🛠 Technical Stack
-* **Language:** Java 17
-* **Build Tool:** Maven / Gradle
+* **Language:** Java 21
+* **Build Tool:** Maven
 * **Testing:** JUnit 5
 * **Logging:** Log4j2
 
@@ -231,13 +231,13 @@ Hits are calculated based on the intersection of the shot vector and the ship's 
 ## 🚀 Installation & Setup
 
 ### Prerequisites
-* JDK 17 or higher
+* JDK 21
 * Git
 
 ### Step-by-Step
 1. **Clone the repository:**
    ```bash
-   git clone [https://github.com/britoeabreu/Battleship2.git](https://github.com/britoeabreu/Battleship2.git)
+   git clone https://github.com/LETI-129763/Battleship2.git
    ```
 2. **Navigate to directory:**
    ```bash
@@ -245,7 +245,8 @@ Hits are calculated based on the intersection of the shot vector and the ship's 
    ```
 3. **Compile and Run:**
    ```bash
-   javac Main.java && java Main
+   mvn clean package
+   java -ea -jar target/BattleshipGamePlayer-2.0.jar
    ```
 
 ---
@@ -254,7 +255,7 @@ Hits are calculated based on the intersection of the shot vector and the ship's 
 
 You can access the generated Javadoc here:
 
-👉 [Battleship2 API Documentation](https://britoeabreu.github.io/Battleship2/)
+👉 [Battleship2 API Documentation](https://leti-129763.github.io/Battleship2/apidocs/)
 
 
 ### Core Logic
@@ -348,3 +349,55 @@ podem ser consultados no separador **Actions** do repositório,
 selecionando a execução e o passo **Run unit tests with Maven**.
 
 Responsável pela configuração: aluno 113146.
+
+
+## Ficha 6 — Documentação e operação (E e F)
+
+Grupo 7 · Engenharia de Software · Iscte · 2026/2027.
+
+- [Site do projeto](https://leti-129763.github.io/Battleship2/)
+- [Javadoc](https://leti-129763.github.io/Battleship2/apidocs/)
+- [Relatórios Maven](https://leti-129763.github.io/Battleship2/project-reports.html)
+- [Testes unitários](https://leti-129763.github.io/Battleship2/surefire.html)
+- [Cobertura JaCoCo](https://leti-129763.github.io/Battleship2/jacoco/index.html)
+- [Rastreabilidade, evidências e configurações pendentes](evidence/ficha6/README.md)
+
+Gerar documentação após os testes:
+
+```bash
+mvn clean verify site
+mvn javadoc:javadoc
+python3 scripts/check-site.py
+```
+
+Sem Maven/JDK local, com Docker Desktop:
+
+```bash
+docker run --rm -v "$PWD:/workspace" -w /workspace maven:3.9-eclipse-temurin-21 mvn -B clean verify site
+```
+
+`mvn site` converte automaticamente este README na página inicial, usando
+CSS local, e gera relatórios e Javadoc em `docs/apidocs/`. O objetivo isolado
+`javadoc:javadoc` também escreve em `docs/apidocs/`, preservando a página inicial.
+Os ficheiros antigos de Javadoc na raiz e as evidências de fichas anteriores
+são conservados. Os relatórios refletem os testes executados antes de `site`.
+
+A pipeline integrada resolve dependências, compila, testa, analisa no SonarQube
+Cloud e aguarda o Quality Gate. Só depois constrói/testa/publica Docker e
+publica a documentação. Uma falha impede os passos de publicação posteriores.
+A resolução Maven da etapa 2 não é uma auditoria de segurança; os alertas
+Dependabot e CodeQL complementam essa verificação.
+
+Para repetir o smoke test da imagem publicada:
+
+```bash
+docker pull leti129763/battleship-game:latest
+docker run --rm -d --name battleship-game -p 127.0.0.1:18080:8080 leti129763/battleship-game:latest
+bash scripts/smoke-test.sh http://127.0.0.1:18080 /tmp/registration.json
+docker stop battleship-game
+```
+
+A execução de LETI-129360 foi validada localmente em 13/12/2026; ver
+[evidências D.4](evidence/ficha6/dockerhub-container.txt) e
+[resposta real da API](evidence/ficha6/dockerhub-registration.json).
+Os restantes membros devem registar as suas execuções individuais.
