@@ -67,7 +67,7 @@
 		<maven.surefire.version>3.1.2</maven.surefire.version>
 		<maven.shade.version>3.5.0</maven.shade.version>
 
-		<apache.log4j.version>2.25.4</apache.log4j.version>
+		<apache.log4j.version>2.25.5</apache.log4j.version>
 
 		<jackson.version>2.18.11</jackson.version>
 
@@ -90,7 +90,7 @@
 		<dependency>
 			<groupId>org.springframework.boot</groupId>
 			<artifactId>spring-boot-starter-web</artifactId>
-			<version>3.2.4</version>
+			<version>3.5.16</version>
 		</dependency>
 
 		<!-- JUnit Jupiter API -->
