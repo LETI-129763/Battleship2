@@ -1,0 +1,164 @@
+{
+  "SchemaVersion": 2,
+  "ReportID": "01a26fe0-14f7-79ad-b769-2c7fc7a7ebeb",
+  "CreatedAt": "2026-12-13T14:48:06.135636381Z",
+  "ArtifactName": "/workspace/pom.xml",
+  "ArtifactType": "filesystem",
+  "Results": [
+    {
+      "Target": "pom.xml",
+      "Class": "lang-pkgs",
+      "Type": "pom",
+      "Packages": [
+        {
+          "ID": "pt.iscte-iul.istar:BattleshipGamePlayer:2.0",
+          "Name": "pt.iscte-iul.istar:BattleshipGamePlayer",
+          "Identifier": {
+            "PURL": "pkg:maven/pt.iscte-iul.istar/BattleshipGamePlayer@2.0",
+            "UID": "34d1e8f4ebe48187"
+          },
+          "Version": "2.0",
+          "Relationship": "root",
+          "DependsOn": [
+            "com.fasterxml.jackson.core:jackson-databind:2.18.11",
+            "com.opencsv:opencsv:5.12.0",
+            "io.qameta.allure:allure-java-commons-test:2.31.0",
+            "org.apache.commons:commons-lang3:3.18.0",
+            "org.apache.logging.log4j:log4j-core:2.25.5",
+            "org.jetbrains:annotations:26.1.0",
+            "org.openjfx:javafx-controls:21.0.12",
+            "org.springframework.boot:spring-boot-starter-web:3.5.16"
+          ]
+        },
+        {
+          "ID": "com.fasterxml.jackson.core:jackson-databind:2.18.11",
+          "Name": "com.fasterxml.jackson.core:jackson-databind",
+          "Identifier": {
+            "PURL": "pkg:maven/com.fasterxml.jackson.core/jackson-databind@2.18.11",
+            "UID": "1c003f4705578539"
+          },
+          "Version": "2.18.11",
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 126,
+              "EndLine": 130
+            }
+          ]
+        },
+        {
+          "ID": "com.opencsv:opencsv:5.12.0",
+          "Name": "com.opencsv:opencsv",
+          "Identifier": {
+            "PURL": "pkg:maven/com.opencsv/opencsv@5.12.0",
+            "UID": "9b74f176b4597f34"
+          },
+          "Version": "5.12.0",
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 152,
+              "EndLine": 156
+            }
+          ]
+        },
+        {
+          "ID": "io.qameta.allure:allure-java-commons-test:2.31.0",
+          "Name": "io.qameta.allure:allure-java-commons-test",
+          "Identifier": {
+            "PURL": "pkg:maven/io.qameta.allure/allure-java-commons-test@2.31.0",
+            "UID": "347a5f1c6bcc9617"
+          },
+          "Version": "2.31.0",
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 132,
+              "EndLine": 136
+            }
+          ]
+        },
+        {
+          "ID": "org.apache.commons:commons-lang3:3.18.0",
+          "Name": "org.apache.commons:commons-lang3",
+          "Identifier": {
+            "PURL": "pkg:maven/org.apache.commons/commons-lang3@3.18.0",
+            "UID": "64787900913f8dbb"
+          },
+          "Version": "3.18.0",
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 146,
+              "EndLine": 150
+            }
+          ]
+        },
+        {
+          "ID": "org.apache.logging.log4j:log4j-core:2.25.5",
+          "Name": "org.apache.logging.log4j:log4j-core",
+          "Identifier": {
+            "PURL": "pkg:maven/org.apache.logging.log4j/log4j-core@2.25.5",
+            "UID": "a6162d01203101d3"
+          },
+          "Version": "2.25.5",
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 119,
+              "EndLine": 124
+            }
+          ]
+        },
+        {
+          "ID": "org.jetbrains:annotations:26.1.0",
+          "Name": "org.jetbrains:annotations",
+          "Identifier": {
+            "PURL": "pkg:maven/org.jetbrains/annotations@26.1.0",
+            "UID": "7522e5d0f3be0b2"
+          },
+          "Version": "26.1.0",
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 139,
+              "EndLine": 144
+            }
+          ]
+        },
+        {
+          "ID": "org.openjfx:javafx-controls:21.0.12",
+          "Name": "org.openjfx:javafx-controls",
+          "Identifier": {
+            "PURL": "pkg:maven/org.openjfx/javafx-controls@21.0.12",
+            "UID": "48e3006703d922a"
+          },
+          "Version": "21.0.12",
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 83,
+              "EndLine": 87
+            }
+          ]
+        },
+        {
+          "ID": "org.springframework.boot:spring-boot-starter-web:3.5.16",
+          "Name": "org.springframework.boot:spring-boot-starter-web",
+          "Identifier": {
+            "PURL": "pkg:maven/org.springframework.boot/spring-boot-starter-web@3.5.16",
+            "UID": "6ee2e497c2b74a0"
+          },
+          "Version": "3.5.16",
+          "Relationship": "direct",
+          "Locations": [
+            {
+              "StartLine": 90,
+              "EndLine": 94
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
