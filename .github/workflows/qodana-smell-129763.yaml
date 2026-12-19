@@ -25,7 +25,7 @@ jobs:
           fetch-depth: 0
 
       - name: Qodana Scan
-        uses: JetBrains/qodana-action@v2026.2
+        uses: JetBrains/qodana-action@3f177b5256f93f0d147bb2d0c886399d0cf25145 # v2026.2
         with:
           args: |
             --config qodana-129763.yaml
