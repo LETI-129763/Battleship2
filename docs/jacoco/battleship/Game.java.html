@@ -1,0 +1,475 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang=""><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>Game.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">BattleshipGame</a> &gt; <a href="index.source.html" class="el_package">battleship</a> &gt; <span class="el_source">Game.java</span></div><h1>Game.java</h1><pre class="source lang-java linenums">package battleship;
+
+import java.util.*;
+import java.util.function.Supplier;
+
+<span class="fc" id="L6">public class Game implements IGame</span>
+{
+	/**
+	 * Prints the game board by representing the positions of ships, adjacent tiles,
+	 * shots, and other game elements onto the console. The method also optionally
+	 * displays shot positions and a legend explaining the symbols used on the board.
+	 *
+	 * @param fleet       the fleet of ships to be displayed on the board. Ships are marked
+	 *                    and their positions are shown according to their placement.
+	 * @param moves       the list of moves containing shots. If shot positions are shown,
+	 *                    they will be rendered based on their outcome (hit, miss, etc.).
+	 * @param showShots   if true, displays the shots taken during the game and marks
+	 *                    their result (hit or miss) on the board.
+	 * @param showLegend  if true, displays an explanatory legend of the symbols used
+	 *                    to represent various elements such as ships, misses, hits, etc.
+	 */
+	public static void printBoard(IFleet fleet, List&lt;IMove&gt; moves, boolean showShots, boolean showLegend) {
+<span class="fc" id="L23">		printBoard(fleet, moves, new BoardDisplayOptions(showShots, showLegend));</span>
+<span class="fc" id="L24">	}</span>
+
+	/**
+	 * Prints a fleet and its incoming shots using the supplied display options.
+	 *
+	 * @param fleet the fleet to display
+	 * @param moves the incoming moves
+	 * @param options whether to display shots and the legend
+	 */
+	public static void printBoard(IFleet fleet, List&lt;IMove&gt; moves, BoardDisplayOptions options) {
+<span class="fc bfc" id="L34" title="All 2 branches covered.">		assert fleet != null;</span>
+<span class="fc bfc" id="L35" title="All 2 branches covered.">		assert moves != null;</span>
+<span class="pc bpc" id="L36" title="1 of 2 branches missed.">		assert options != null;</span>
+
+<span class="fc" id="L38">		char[][] map = new char[BOARD_SIZE][BOARD_SIZE];</span>
+
+<span class="fc bfc" id="L40" title="All 2 branches covered.">		for (int r = 0; r &lt; BOARD_SIZE; r++)</span>
+<span class="fc bfc" id="L41" title="All 2 branches covered.">			for (int c = 0; c &lt; BOARD_SIZE; c++)</span>
+<span class="fc" id="L42">				map[r][c] = EMPTY_MARKER;</span>
+
+<span class="fc" id="L44">		printShips(fleet, map);</span>
+
+<span class="fc bfc" id="L46" title="All 2 branches covered.">		if (options.showShots())</span>
+<span class="fc" id="L47">			printBoardShots(moves, map);</span>
+
+<span class="fc" id="L49">		printBoardFrame(map);</span>
+
+<span class="fc bfc" id="L51" title="All 2 branches covered.">		if (options.showLegend()) {</span>
+<span class="fc" id="L52">			System.out.println(&quot;          LEGENDA&quot;);</span>
+<span class="fc" id="L53">			System.out.println(&quot;'&quot; + SHIP_MARKER + &quot;'-&gt;navio, '&quot; + SHIP_ADJACENT_MARKER + &quot;'-&gt;adjacente a navio, '&quot; + EMPTY_MARKER + &quot;'-&gt;água&quot;);</span>
+<span class="fc" id="L54">			System.out.println(&quot;'&quot; + SHOT_SHIP_MARKER + &quot;'-&gt;Tiro certeiro, '&quot; + SHOT_WATER_MARKER + &quot;'-&gt;Tiro na água&quot;);</span>
+		}
+<span class="fc" id="L56">		System.out.println();</span>
+<span class="fc" id="L57">	}</span>
+
+	private static void printShips(IFleet fleet, char[][] map) {
+<span class="fc bfc" id="L60" title="All 2 branches covered.">		for (IShip ship : fleet.getShips()) {</span>
+<span class="fc bfc" id="L61" title="All 2 branches covered.">			for (IPosition ship_pos : ship.getPositions())</span>
+<span class="fc" id="L62">				map[ship_pos.getRow()][ship_pos.getColumn()] = SHIP_MARKER;</span>
+<span class="fc bfc" id="L63" title="All 2 branches covered.">			if (!ship.stillFloating())</span>
+<span class="fc bfc" id="L64" title="All 2 branches covered.">				for (IPosition adjacent_pos : ship.getAdjacentPositions())</span>
+<span class="fc" id="L65">					map[adjacent_pos.getRow()][adjacent_pos.getColumn()] = SHIP_ADJACENT_MARKER;</span>
+<span class="fc" id="L66">		}</span>
+<span class="fc" id="L67">	}</span>
+
+	private static void printBoardShots(List&lt;IMove&gt; moves, char[][] map) {
+<span class="fc bfc" id="L70" title="All 2 branches covered.">		for (IMove move : moves)</span>
+<span class="fc bfc" id="L71" title="All 2 branches covered.">			for (IPosition shot : move.getShots()) {</span>
+<span class="fc bfc" id="L72" title="All 2 branches covered.">				if (shot.isInside()){</span>
+<span class="fc" id="L73">					int row = shot.getRow();</span>
+<span class="fc" id="L74">					int col = shot.getColumn();</span>
+<span class="fc bfc" id="L75" title="All 2 branches covered.">					if (map[row][col] == SHIP_MARKER)</span>
+<span class="fc" id="L76">						map[row][col] = SHOT_SHIP_MARKER;</span>
+<span class="fc bfc" id="L77" title="All 4 branches covered.">					if (map[row][col] == EMPTY_MARKER || map[row][col] == SHIP_ADJACENT_MARKER)</span>
+<span class="fc" id="L78">						map[row][col] = SHOT_WATER_MARKER;</span>
+				}
+<span class="fc" id="L80">			}</span>
+<span class="fc" id="L81">	}</span>
+
+	private static void printBoardFrame(char[][] map) {
+<span class="fc" id="L84">		System.out.println();</span>
+<span class="fc" id="L85">		System.out.print(&quot;    &quot;);</span>
+<span class="fc bfc" id="L86" title="All 2 branches covered.">		for (int col = 0; col &lt; BOARD_SIZE; col++) {</span>
+<span class="fc" id="L87">			System.out.print(&quot; &quot; + (col + 1));</span>
+		}
+<span class="fc" id="L89">		System.out.println();</span>
+
+<span class="fc" id="L91">		System.out.print(&quot;   +-&quot;);</span>
+<span class="fc bfc" id="L92" title="All 2 branches covered.">		for (int col = 0; col &lt; BOARD_SIZE; col++) {</span>
+<span class="fc" id="L93">			System.out.print(&quot;--&quot;);</span>
+		}
+<span class="fc" id="L95">		System.out.println(&quot;+&quot;);</span>
+
+<span class="fc bfc" id="L97" title="All 2 branches covered.">		for (int row = 0; row &lt; BOARD_SIZE; row++) {</span>
+<span class="fc" id="L98">			Position pos = new Position(row, 0);</span>
+<span class="fc" id="L99">			char rowLabel = pos.getClassicRow();</span>
+<span class="fc" id="L100">			System.out.print(&quot; &quot; + rowLabel + &quot; |&quot;);</span>
+<span class="fc bfc" id="L101" title="All 2 branches covered.">			for (int col = 0; col &lt; BOARD_SIZE; col++)</span>
+<span class="fc" id="L102">				System.out.print(&quot; &quot; + map[row][col]);</span>
+<span class="fc" id="L103">			System.out.println(&quot; |&quot;);</span>
+		}
+
+<span class="fc" id="L106">		System.out.print(&quot;   +&quot;);</span>
+<span class="fc bfc" id="L107" title="All 2 branches covered.">		for (int col = 0; col &lt; BOARD_SIZE; col++)</span>
+<span class="fc" id="L108">			System.out.print(&quot;--&quot;);</span>
+<span class="fc" id="L109">		System.out.println(&quot;-+&quot;);</span>
+<span class="fc" id="L110">	}</span>
+
+	/**
+	 * Serializes a list of shot positions into a JSON string. Each shot is represented
+	 * with its classic row and column values.
+	 *
+	 * @param shots a list of shot positions to be serialized. Each position is represented
+	 *              by an implementation of the {@code IPosition} interface. The list must
+	 *              not be null.
+	 * @return a formatted JSON string containing the shot positions. Each shot includes
+	 *         its classic row and column.
+	 * @throws RuntimeException if an error occurs during JSON serialization.
+	 */
+	public static String jsonShots(List&lt;IPosition&gt; shots) {
+<span class="fc" id="L124">		String jsonString = ShotJsonSerializer.serialize(shots);</span>
+
+<span class="fc" id="L126">		System.out.println(jsonString);</span>
+<span class="fc" id="L127">		System.out.println();</span>
+
+<span class="fc" id="L129">		return jsonString;</span>
+	}
+
+	//------------------------------------------------------------------
+	public static final int BOARD_SIZE = 10;
+	public static final int NUMBER_SHOTS = 3;
+
+	private static final char EMPTY_MARKER = '.';
+	private static final char SHIP_MARKER = '#';
+	private static final char SHOT_SHIP_MARKER = '*';
+	private static final char SHOT_WATER_MARKER = 'o';
+	private static final char SHIP_ADJACENT_MARKER = '-';
+	private static final String SINGLE_LETTER_COORDINATE_REGEX = &quot;[A-Za-z]&quot;;
+
+	//------------------------------------------------------------------
+	private final IFleet myFleet;
+	private final List&lt;IMove&gt; alienMoves;
+
+	private final IFleet alienFleet;
+	private final List&lt;IMove&gt; myMoves;
+	private final Supplier&lt;Random&gt; randomSupplier;
+
+	private int countInvalidShots;
+	private int countRepeatedShots;
+	private int countHits;
+	private int countSinks;
+	private int moveNumber;
+
+	//------------------------------------------------------------------
+	public Game(IFleet myFleet)
+	{
+<span class="fc" id="L160">		this(myFleet, () -&gt; new Random(System.currentTimeMillis()));</span>
+<span class="fc" id="L161">	}</span>
+
+	/**
+	 * Creates a game with a controllable source of random generators.
+	 *
+	 * @param myFleet the player's fleet
+	 * @param randomSupplier supplies a random generator for each call to randomEnemyFire
+	 */
+	public Game(IFleet myFleet, Supplier&lt;Random&gt; randomSupplier)
+<span class="fc" id="L170">	{</span>
+<span class="fc" id="L171">		this.randomSupplier = Objects.requireNonNull(randomSupplier, &quot;randomSupplier&quot;);</span>
+<span class="fc" id="L172">		this.moveNumber = 1;</span>
+
+<span class="fc" id="L174">		this.alienMoves = new ArrayList&lt;IMove&gt;();</span>
+<span class="fc" id="L175">		this.myMoves = new ArrayList&lt;IMove&gt;();</span>
+
+<span class="fc" id="L177">		this.alienFleet = new Fleet();</span>
+<span class="fc" id="L178">		this.myFleet = myFleet;</span>
+
+<span class="fc" id="L180">		this.countInvalidShots = 0;</span>
+<span class="fc" id="L181">		this.countRepeatedShots = 0;</span>
+<span class="fc" id="L182">		this.countHits = 0;</span>
+<span class="fc" id="L183">		this.countSinks = 0;</span>
+<span class="fc" id="L184">	}</span>
+
+	@Override
+	public IFleet getMyFleet()
+	{
+<span class="fc" id="L189">		return myFleet;</span>
+	}
+
+	@Override
+	public IFleet getAlienFleet()
+	{
+<span class="fc" id="L195">		return alienFleet;</span>
+	}
+
+	@Override
+	public List&lt;IMove&gt; getMyMoves()
+	{
+<span class="fc" id="L201">		return myMoves;</span>
+	}
+
+	@Override
+	public List&lt;IMove&gt; getAlienMoves()
+	{
+<span class="fc" id="L207">		return alienMoves;</span>
+	}
+
+	/**
+	 * Simulates a random firing action by the enemy, generating a set of unique shot coordinates
+	 * and serializing them into a JSON string. The method ensures that the random shots are valid
+	 * and do not duplicate existing shots in the game or previous enemy moves. After generating
+	 * the shots, it applies the firing logic and serializes the result for further processing.
+	 *
+	 * @return A JSON string representing the list of randomly generated enemy shots.
+	 * @throws RuntimeException if there is an error during the JSON serialization of the shots.
+	 */
+	public String randomEnemyFire() {
+
+<span class="fc" id="L221">		Random random = randomSupplier.get();</span>
+
+<span class="fc" id="L223">		List&lt;IPosition&gt; candidateShots = buildCandidateShots();</span>
+
+		// Criar lista para armazenar os tiros
+<span class="fc" id="L226">		List&lt;IPosition&gt; shots = new ArrayList&lt;IPosition&gt;();</span>
+
+<span class="fc" id="L228">		System.out.println();</span>
+		// Gerar coordenadas únicas até atingir o número definido por NUMBER_SHOTS
+
+<span class="fc" id="L231">		IPosition newShot = null;</span>
+<span class="fc bfc" id="L232" title="All 2 branches covered.">		if (candidateShots.size() &gt;= Game.NUMBER_SHOTS)</span>
+<span class="fc bfc" id="L233" title="All 2 branches covered.">			while (shots.size() &lt; Game.NUMBER_SHOTS) {</span>
+<span class="fc" id="L234">				newShot = candidateShots.get(random.nextInt(candidateShots.size()));</span>
+<span class="fc bfc" id="L235" title="All 2 branches covered.">				if (!shots.contains(newShot))</span>
+<span class="fc" id="L236">					shots.add(newShot);</span>
+			}
+		else {
+<span class="fc bfc" id="L239" title="All 2 branches covered.">			while (shots.size() &lt; candidateShots.size()) {</span>
+<span class="fc" id="L240">				newShot = candidateShots.get(random.nextInt(candidateShots.size()));</span>
+<span class="fc bfc" id="L241" title="All 2 branches covered.">				if (!shots.contains(newShot))</span>
+<span class="fc" id="L242">					shots.add(newShot);</span>
+			}
+<span class="fc bfc" id="L244" title="All 2 branches covered.">			while (shots.size() &lt; Game.NUMBER_SHOTS)</span>
+<span class="fc" id="L245">				shots.add(newShot);</span>
+		}
+
+<span class="fc" id="L248">		printRandomVolley(shots);</span>
+
+<span class="fc" id="L250">		this.fireShots(shots);</span>
+
+<span class="fc" id="L252">		return Game.jsonShots(shots);</span>
+	}
+
+	/** Prints a generated volley in the console command format. */
+	private static void printRandomVolley(List&lt;IPosition&gt; shots) {
+<span class="fc" id="L257">		System.out.print(&quot;rajada &quot;);</span>
+<span class="fc bfc" id="L258" title="All 2 branches covered.">		for (IPosition shot : shots)</span>
+<span class="fc" id="L259">			System.out.print(shot + &quot; &quot;);</span>
+<span class="fc" id="L260">		System.out.println();</span>
+<span class="fc" id="L261">	}</span>
+
+	/** Builds candidate shots excluding previous shots and cells adjacent to sunk ships. */
+	private List&lt;IPosition&gt; buildCandidateShots() {
+<span class="fc" id="L265">		Set&lt;IPosition&gt; usablePositions = new HashSet&lt;IPosition&gt;();</span>
+<span class="fc bfc" id="L266" title="All 2 branches covered.">		for (int r = 0; r &lt; BOARD_SIZE; r++)</span>
+<span class="fc bfc" id="L267" title="All 2 branches covered.">			for (int c = 0; c &lt; BOARD_SIZE; c++)</span>
+<span class="fc" id="L268">				usablePositions.add(new Position(r, c));</span>
+
+<span class="fc" id="L270">		this.myFleet.getSunkShips().forEach(ship -&gt; usablePositions.removeAll(ship.getAdjacentPositions()));</span>
+<span class="fc" id="L271">		this.alienMoves.forEach(move -&gt;  usablePositions.removeAll(move.getShots()));</span>
+
+<span class="fc" id="L273">		return new ArrayList&lt;&gt;(usablePositions);</span>
+	}
+
+
+	/**
+	 * Reads and processes the enemy fire input from the specified scanner.
+	 * The method expects input describing positions for enemy shots. It verifies
+	 * the format, ensures the correct number of positions are provided, and then fires
+	 * on those positions.
+	 *
+	 * @param in the scanner object to read the enemy fire positions from, input must
+	 *           be formatted either as a single token combining the column and row
+	 *           (e.g., &quot;A3&quot;) or as separate tokens (e.g., &quot;A&quot; followed by &quot;3&quot;).
+	 * @throws IllegalArgumentException if the provided positions are incomplete,
+	 *                                  incorrectly formatted, or do not match the
+	 *                                  required number of shots (NUMBER_SHOTS).
+	 */
+	public String readEnemyFire(Scanner in) {
+
+<span class="fc bfc" id="L292" title="All 2 branches covered.">		assert in != null;</span>
+
+<span class="fc" id="L294">		String input = in.nextLine().trim();</span>
+
+		// Criar lista para armazenar os tiros
+<span class="fc" id="L297">		List&lt;IPosition&gt; shots = new ArrayList&lt;&gt;();</span>
+
+<span class="fc" id="L299">		Scanner inputScanner = new Scanner(input);</span>
+<span class="fc bfc" id="L300" title="All 4 branches covered.">		while (shots.size() &lt; NUMBER_SHOTS &amp;&amp; inputScanner.hasNext()) {</span>
+			// Lê a próxima parte e constrói uma posição
+<span class="fc" id="L302">			String token = inputScanner.next();</span>
+
+<span class="fc bfc" id="L304" title="All 2 branches covered.">			if (token.matches(SINGLE_LETTER_COORDINATE_REGEX)) {</span>
+				// Caso seja somente uma coluna (&quot;A&quot;, &quot;B&quot;, etc.), esperar o próximo número
+<span class="fc bfc" id="L306" title="All 2 branches covered.">				if (inputScanner.hasNextInt()) {</span>
+<span class="fc" id="L307">					int row = inputScanner.nextInt();</span>
+<span class="fc" id="L308">					shots.add(new Position(token.toUpperCase().charAt(0), row));</span>
+<span class="fc" id="L309">				} else {</span>
+<span class="fc" id="L310">					throw new IllegalArgumentException(&quot;Posição incompleta! A coluna '&quot; + token + &quot;' não é seguida por uma linha.&quot;);</span>
+				}
+			} else {
+				// Caso o token já contenha a coluna e a linha juntas (ex.: &quot;A3&quot;)
+<span class="fc" id="L314">				Scanner singleScanner = new Scanner(token);</span>
+<span class="fc" id="L315">				shots.add(Tasks.readClassicPosition(singleScanner));</span>
+			}
+<span class="fc" id="L317">		}</span>
+
+<span class="fc bfc" id="L319" title="All 2 branches covered.">		if (shots.size() != NUMBER_SHOTS) {</span>
+<span class="fc" id="L320">			throw new IllegalArgumentException(&quot;Você deve inserir exatamente &quot; + NUMBER_SHOTS + &quot; posições!&quot;);</span>
+		}
+
+<span class="fc" id="L323">		this.fireShots(shots);</span>
+
+<span class="fc" id="L325">		return Game.jsonShots(shots);</span>
+	}
+
+	/**
+	 * Fires a set of shots during a player's move. Each shot is resolved and
+	 * consolidated into a move, which is processed and added to the list of alien moves.
+	 * The method ensures exactly {@code NUMBER_SHOTS} shots are fired, validates
+	 * each shot's position, and increments the move counter after completing the operation.
+	 *
+	 * @param shots a list of positions representing the locations to fire shots at.
+	 *              The positions should be unique and valid within the bounds of the game board.
+	 *              The size of the list must be equal to {@code NUMBER_SHOTS}.
+	 * @throws IllegalArgumentException if the list of shots is null, contains an invalid
+	 *                                  number of positions, or includes duplicate positions.
+	 */
+	public void fireShots(List&lt;IPosition&gt; shots)
+	{
+<span class="fc bfc" id="L342" title="All 2 branches covered.">		assert shots != null;</span>
+
+<span class="fc" id="L344">		List&lt;ShotResult&gt; shotResults = new ArrayList&lt;ShotResult&gt;();</span>
+<span class="fc bfc" id="L345" title="All 2 branches covered.">		if (shots.size() != NUMBER_SHOTS) {</span>
+<span class="fc" id="L346">			throw new IllegalArgumentException(&quot;Must fire exactly &quot; + NUMBER_SHOTS + &quot; shots per move.&quot;);</span>
+		}
+
+<span class="fc" id="L349">		List&lt;IPosition&gt; alreadyShot = new ArrayList&lt;IPosition&gt;();</span>
+<span class="fc bfc" id="L350" title="All 2 branches covered.">		for (IPosition pos : shots) {</span>
+<span class="fc" id="L351">			shotResults.add(fireSingleShot(pos, alreadyShot.contains(pos)));</span>
+<span class="fc" id="L352">			alreadyShot.add(pos);</span>
+<span class="fc" id="L353">		}</span>
+
+<span class="fc" id="L355">		Move move = new Move(moveNumber, shots, shotResults);</span>
+
+//		System.out.println(move);
+
+<span class="fc" id="L359">		move.processEnemyFire(true);</span>
+
+<span class="fc" id="L361">		alienMoves.add(move);</span>
+
+<span class="fc" id="L363">		moveNumber++;</span>
+<span class="fc" id="L364">	}</span>
+
+	/**
+	 * Fires a single shot at the specified position, handling scenarios such as invalid positions,
+	 * repeated shots, hits, misses, and sinking a ship. The method updates the necessary counters
+	 * for invalid shots, repeated shots, hits, and sunk ships.
+	 *
+	 * @param pos the position to fire the shot at; must be valid and within the game board boundaries.
+	 * @param isRepeated true if the shot is marked as a repeat attempt, false otherwise.
+	 * @return a ShotResult object containing the result of the shot, including whether the shot was
+	 *         valid, repeated, a hit, and whether a ship was sunk.
+	 */
+	public ShotResult fireSingleShot(IPosition pos, boolean isRepeated) {
+
+<span class="fc bfc" id="L378" title="All 2 branches covered.">		assert pos != null;</span>
+
+<span class="fc bfc" id="L380" title="All 2 branches covered.">		if (!pos.isInside()) {</span>
+<span class="fc" id="L381">			countInvalidShots++;</span>
+<span class="fc" id="L382">			return new ShotResult(false, false, null, false);</span>
+		}
+
+<span class="fc bfc" id="L385" title="All 4 branches covered.">		if (isRepeated || repeatedShot(pos)) {</span>
+<span class="fc" id="L386">			countRepeatedShots++;</span>
+<span class="fc" id="L387">			return new ShotResult(true, true, null, false);</span>
+		}
+
+<span class="fc" id="L390">		IShip ship = myFleet.shipAt(pos);</span>
+<span class="fc bfc" id="L391" title="All 2 branches covered.">		if (ship == null)</span>
+<span class="fc" id="L392">			return new ShotResult(true, false, null, false);</span>
+		else
+		{
+<span class="fc" id="L395">			ship.shoot(pos);</span>
+<span class="fc" id="L396">			countHits++;</span>
+<span class="fc bfc" id="L397" title="All 2 branches covered.">			if (!ship.stillFloating()) {</span>
+<span class="fc" id="L398">				countSinks++;</span>
+			}
+<span class="fc bfc" id="L400" title="All 2 branches covered.">			return new ShotResult(true, false, ship, !ship.stillFloating());</span>
+		}
+	}
+
+	@Override
+	public int getRepeatedShots()
+	{
+<span class="fc" id="L407">		return this.countRepeatedShots;</span>
+	}
+
+	@Override
+	public int getInvalidShots()
+	{
+<span class="fc" id="L413">		return this.countInvalidShots;</span>
+	}
+
+	@Override
+	public int getHits()
+	{
+<span class="fc" id="L419">		return this.countHits;</span>
+	}
+
+	@Override
+	public int getSunkShips()
+	{
+<span class="fc" id="L425">		return this.countSinks;</span>
+	}
+
+	@Override
+	public int getRemainingShips()
+	{
+<span class="fc" id="L431">		return myFleet.getFloatingShips().size();</span>
+	}
+
+	public boolean repeatedShot(IPosition pos)
+	{
+<span class="fc bfc" id="L436" title="All 2 branches covered.">		assert pos != null;</span>
+
+<span class="fc bfc" id="L438" title="All 2 branches covered.">		for (IMove move : alienMoves)</span>
+<span class="fc bfc" id="L439" title="All 2 branches covered.">			if (move.getShots().contains(pos))</span>
+<span class="fc" id="L440">				return true;</span>
+<span class="fc" id="L441">		return false;</span>
+	}
+
+	@Override
+	public void printMyBoard(boolean show_shots, boolean show_legend)
+	{
+<span class="fc" id="L447">		printMyBoard(new BoardDisplayOptions(show_shots, show_legend));</span>
+<span class="fc" id="L448">	}</span>
+
+	@Override
+	public void printMyBoard(BoardDisplayOptions options)
+	{
+<span class="fc" id="L453">		Game.printBoard(this.myFleet, this.alienMoves, options);</span>
+<span class="fc" id="L454">	}</span>
+
+	@Override
+	public void printAlienBoard(boolean show_shots, boolean show_legend)
+	{
+<span class="fc" id="L459">		printAlienBoard(new BoardDisplayOptions(show_shots, show_legend));</span>
+<span class="fc" id="L460">	}</span>
+
+	@Override
+	public void printAlienBoard(BoardDisplayOptions options)
+	{
+<span class="fc" id="L465">		Game.printBoard(this.alienFleet, this.myMoves, options);</span>
+<span class="fc" id="L466">	}</span>
+
+	public void over() {
+<span class="fc" id="L469">			System.out.println();</span>
+<span class="fc" id="L470">			System.out.println(&quot;+--------------------------------------------------------------+&quot;);</span>
+<span class="fc" id="L471">			System.out.println(&quot;| Maldito sejas, Java Sparrow, eu voltarei, glub glub glub ... |&quot;);</span>
+<span class="fc" id="L472">			System.out.println(&quot;+--------------------------------------------------------------+&quot;);</span>
+<span class="fc" id="L473">	}</span>
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

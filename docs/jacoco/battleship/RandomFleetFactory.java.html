@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang=""><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>RandomFleetFactory.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">BattleshipGame</a> &gt; <a href="index.source.html" class="el_package">battleship</a> &gt; <span class="el_source">RandomFleetFactory.java</span></div><h1>RandomFleetFactory.java</h1><pre class="source lang-java linenums">package battleship;
+
+/**
+ * Creates fleets with the game's predefined ship composition.
+ */
+public final class RandomFleetFactory {
+
+<span class="fc" id="L8">	private static final String[] SHIP_TYPES = {</span>
+			&quot;galeao&quot;, &quot;fragata&quot;,
+			&quot;nau&quot;, &quot;nau&quot;,
+			&quot;caravela&quot;, &quot;caravela&quot;, &quot;caravela&quot;,
+			&quot;barca&quot;, &quot;barca&quot;, &quot;barca&quot;, &quot;barca&quot;
+	};
+
+	private RandomFleetFactory() {
+	}
+
+	public static IFleet create() {
+<span class="fc" id="L19">		IFleet randomFleet = new Fleet();</span>
+<span class="fc" id="L20">		int fleetSize = 0;</span>
+
+<span class="fc bfc" id="L22" title="All 2 branches covered.">		while (fleetSize &lt; SHIP_TYPES.length) {</span>
+<span class="fc" id="L23">			Ship ship = Ship.buildShip(</span>
+					SHIP_TYPES[fleetSize],
+<span class="fc" id="L25">					Compass.randomBearing(),</span>
+<span class="fc" id="L26">					Position.randomPosition()</span>
+			);
+
+<span class="pc bpc" id="L29" title="1 of 4 branches missed.">			if (ship != null &amp;&amp; randomFleet.addShip(ship)) {</span>
+<span class="fc" id="L30">				fleetSize++;</span>
+			}
+<span class="fc" id="L32">		}</span>
+<span class="fc" id="L33">		return randomFleet;</span>
+	}
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

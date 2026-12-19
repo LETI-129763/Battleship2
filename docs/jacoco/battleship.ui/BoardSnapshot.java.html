@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang=""><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>BoardSnapshot.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">BattleshipGame</a> &gt; <a href="index.source.html" class="el_package">battleship.ui</a> &gt; <span class="el_source">BoardSnapshot.java</span></div><h1>BoardSnapshot.java</h1><pre class="source lang-java linenums">package battleship.ui;
+
+import battleship.Game;
+import battleship.IFleet;
+import battleship.IGame;
+import battleship.IMove;
+import battleship.IPosition;
+import battleship.IShip;
+import battleship.Position;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
+
+/**
+ * An immutable view of the player's fleet and incoming shots.
+ * Contains no mutable game objects or graphical toolkit dependencies.
+ */
+public final class BoardSnapshot {
+    private final List&lt;List&lt;BoardCellState&gt;&gt; cells;
+    private final int remainingShips;
+
+<span class="fc" id="L23">    private BoardSnapshot(List&lt;List&lt;BoardCellState&gt;&gt; cells, int remainingShips) {</span>
+<span class="fc" id="L24">        this.cells = cells.stream().map(List::copyOf).toList();</span>
+<span class="fc" id="L25">        this.remainingShips = remainingShips;</span>
+<span class="fc" id="L26">    }</span>
+
+    /**
+     * Captures the current board on the thread that owns the game.
+     * Shots outside the board are ignored. Ship damage is read from both the
+     * move history and the ship positions, including damage applied directly.
+     *
+     * @param game the game to capture, without concurrent mutations
+     * @return a snapshot that can safely be sent to the graphical thread
+     * @throws NullPointerException if the game is null
+     */
+    public static BoardSnapshot from(IGame game) {
+<span class="fc" id="L38">        Objects.requireNonNull(game, &quot;game&quot;);</span>
+<span class="fc" id="L39">        IFleet fleet = game.getMyFleet();</span>
+<span class="fc" id="L40">        boolean[][] shots = new boolean[Game.BOARD_SIZE][Game.BOARD_SIZE];</span>
+
+<span class="fc bfc" id="L42" title="All 2 branches covered.">        for (IMove move : game.getAlienMoves()) {</span>
+<span class="fc bfc" id="L43" title="All 2 branches covered.">            for (IPosition shot : move.getShots()) {</span>
+<span class="fc" id="L44">                int row = shot.getRow();</span>
+<span class="fc" id="L45">                int column = shot.getColumn();</span>
+<span class="fc bfc" id="L46" title="All 8 branches covered.">                if (row &gt;= 0 &amp;&amp; row &lt; Game.BOARD_SIZE &amp;&amp; column &gt;= 0 &amp;&amp; column &lt; Game.BOARD_SIZE) {</span>
+<span class="fc" id="L47">                    shots[row][column] = true;</span>
+                }
+<span class="fc" id="L49">            }</span>
+<span class="fc" id="L50">        }</span>
+
+<span class="fc" id="L52">        List&lt;List&lt;BoardCellState&gt;&gt; cells = new ArrayList&lt;&gt;(Game.BOARD_SIZE);</span>
+<span class="fc bfc" id="L53" title="All 2 branches covered.">        for (int row = 0; row &lt; Game.BOARD_SIZE; row++) {</span>
+<span class="fc" id="L54">            List&lt;BoardCellState&gt; cellRow = new ArrayList&lt;&gt;(Game.BOARD_SIZE);</span>
+<span class="fc bfc" id="L55" title="All 2 branches covered.">            for (int column = 0; column &lt; Game.BOARD_SIZE; column++) {</span>
+<span class="fc" id="L56">                Position position = new Position(row, column);</span>
+<span class="fc" id="L57">                IShip ship = fleet.shipAt(position);</span>
+                BoardCellState state;
+<span class="fc bfc" id="L59" title="All 2 branches covered.">                if (ship == null) {</span>
+<span class="fc bfc" id="L60" title="All 2 branches covered.">                    state = shots[row][column] ? BoardCellState.MISS : BoardCellState.EMPTY;</span>
+<span class="fc bfc" id="L61" title="All 2 branches covered.">                } else if (!ship.stillFloating()) {</span>
+<span class="fc" id="L62">                    state = BoardCellState.SUNK;</span>
+                } else {
+<span class="fc bfc" id="L64" title="All 2 branches covered.">                    boolean hit = shots[row][column] || ship.getPositions().stream()</span>
+<span class="fc bfc" id="L65" title="All 6 branches covered.">                            .anyMatch(part -&gt; part.equals(position) &amp;&amp; part.isHit());</span>
+<span class="fc bfc" id="L66" title="All 2 branches covered.">                    state = hit ? BoardCellState.HIT : BoardCellState.SHIP;</span>
+                }
+<span class="fc" id="L68">                cellRow.add(state);</span>
+            }
+<span class="fc" id="L70">            cells.add(cellRow);</span>
+        }
+
+<span class="fc" id="L73">        return new BoardSnapshot(cells, fleet.getFloatingShips().size());</span>
+    }
+
+    /**
+     * Returns the number of board rows.
+     *
+     * @return the row count
+     */
+    public int getRows() {
+<span class="fc" id="L82">        return cells.size();</span>
+    }
+
+    /**
+     * Returns the number of board columns.
+     *
+     * @return the column count
+     */
+    public int getColumns() {
+<span class="fc" id="L91">        return cells.get(0).size();</span>
+    }
+
+    /**
+     * Returns the visual state at zero-based board coordinates.
+     *
+     * @param row the row index
+     * @param column the column index
+     * @return the captured cell state
+     * @throws IndexOutOfBoundsException if either coordinate is outside the board
+     */
+    public BoardCellState getCellState(int row, int column) {
+<span class="fc" id="L103">        return cells.get(row).get(column);</span>
+    }
+
+    /**
+     * Returns the number of ships that were still floating when captured.
+     *
+     * @return the remaining ship count
+     */
+    public int getRemainingShips() {
+<span class="fc" id="L112">        return remainingShips;</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>

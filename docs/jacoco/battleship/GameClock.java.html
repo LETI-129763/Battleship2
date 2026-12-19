@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?><!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd"><html xmlns="http://www.w3.org/1999/xhtml" lang=""><head><meta http-equiv="Content-Type" content="text/html;charset=UTF-8"/><link rel="stylesheet" href="../jacoco-resources/report.css" type="text/css"/><link rel="shortcut icon" href="../jacoco-resources/report.gif" type="image/gif"/><title>GameClock.java</title><link rel="stylesheet" href="../jacoco-resources/prettify.css" type="text/css"/><script type="text/javascript" src="../jacoco-resources/prettify.js"></script></head><body onload="window['PR_TAB_WIDTH']=4;prettyPrint()"><div class="breadcrumb" id="breadcrumb"><span class="info"><a href="../jacoco-sessions.html" class="el_session">Sessions</a></span><a href="../index.html" class="el_report">BattleshipGame</a> &gt; <a href="index.source.html" class="el_package">battleship</a> &gt; <span class="el_source">GameClock.java</span></div><h1>GameClock.java</h1><pre class="source lang-java linenums">package battleship;
+
+import org.apache.commons.lang3.time.StopWatch;
+
+/**
+ * Mede o tempo gasto em cada rajada e o tempo total do jogo,
+ * usando o StopWatch da biblioteca Apache Commons Lang.
+ */
+<span class="fc" id="L9">public class GameClock {</span>
+
+<span class="fc" id="L11">    private final StopWatch moveWatch = new StopWatch();</span>
+<span class="fc" id="L12">    private final StopWatch totalWatch = new StopWatch();</span>
+<span class="fc" id="L13">    private final MoveStatistics moveStatistics = new MoveStatistics();</span>
+
+    /** Chamar quando um novo jogo começa. Arranca o tempo total e o da primeira rajada. */
+    public void startGame() {
+<span class="fc" id="L17">        moveStatistics.clear();</span>
+<span class="fc" id="L18">        totalWatch.reset();</span>
+<span class="fc" id="L19">        totalWatch.start();</span>
+<span class="fc" id="L20">        startMove();</span>
+<span class="fc" id="L21">    }</span>
+
+    /** Chamar quando começa a contar uma nova rajada. */
+    public void startMove() {
+<span class="fc" id="L25">        moveWatch.reset();</span>
+<span class="fc" id="L26">        moveWatch.start();</span>
+<span class="fc" id="L27">    }</span>
+
+    /** Chamar quando o jogador submete a rajada. Devolve o tempo gasto em ms. */
+    public long endMove() {
+<span class="fc bfc" id="L31" title="All 2 branches covered.">        if (!moveWatch.isStarted()) {</span>
+<span class="fc" id="L32">            return 0;</span>
+        }
+<span class="fc" id="L34">        moveWatch.stop();</span>
+<span class="fc" id="L35">        long ms = moveWatch.getTime();</span>
+<span class="fc" id="L36">        moveStatistics.record(ms);</span>
+<span class="fc" id="L37">        return ms;</span>
+    }
+
+    /** Chamar quando o jogo termina. */
+    public void endGame() {
+<span class="fc bfc" id="L42" title="All 2 branches covered.">        if (totalWatch.isStarted()) {</span>
+<span class="fc" id="L43">            totalWatch.stop();</span>
+        }
+<span class="fc" id="L45">    }</span>
+
+    /** Formata milissegundos como segundos, por exemplo &quot;8,2 s&quot;. */
+    public static String format(long ms) {
+<span class="fc" id="L49">        return DurationFormatter.format(ms);</span>
+    }
+
+    /** Resumo final: total, média, mais rápida e mais lenta. */
+    public String summary() {
+<span class="fc bfc" id="L54" title="All 2 branches covered.">        if (moveStatistics.isEmpty()) {</span>
+<span class="fc" id="L55">            return &quot;Sem rajadas registadas.&quot;;</span>
+        }
+<span class="fc" id="L57">        long total = totalWatch.getTime();</span>
+<span class="fc" id="L58">        long avg = moveStatistics.averageTimeMs();</span>
+<span class="fc" id="L59">        long min = moveStatistics.minimumTimeMs();</span>
+<span class="fc" id="L60">        long max = moveStatistics.maximumTimeMs();</span>
+<span class="fc" id="L61">        return &quot;Tempo total: &quot; + format(total)</span>
+<span class="fc" id="L62">                + &quot; | Média por rajada: &quot; + format(avg)</span>
+<span class="fc" id="L63">                + &quot; | Mais rápida: &quot; + format(min)</span>
+<span class="fc" id="L64">                + &quot; | Mais lenta: &quot; + format(max);</span>
+    }
+}
+</pre><div class="footer"><span class="right">Created with <a href="http://www.jacoco.org/jacoco">JaCoCo</a> 0.8.14.202510111229</span></div></body></html>
