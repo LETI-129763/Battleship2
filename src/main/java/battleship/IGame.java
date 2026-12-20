@@ -112,7 +112,7 @@ public interface IGame
 	/**
 	 * Print my board (my fleet + alien shots).
 	 */
-	void printMyBoard(boolean show_shots, boolean show_legend);
+	void printMyBoard(boolean showShots, boolean showLegend);
 
 	/**
 	 * Prints my fleet and alien shots using the supplied display options.
@@ -126,7 +126,7 @@ public interface IGame
 	/**
 	 * Print the alien board (alien fleet + my shots).
 	 */
-	void printAlienBoard(boolean show_shots, boolean show_legend);
+	void printAlienBoard(boolean showShots, boolean showLegend);
 
 	/**
 	 * Prints the alien fleet and my shots using the supplied display options.
