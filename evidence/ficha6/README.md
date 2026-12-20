@@ -1,37 +1,73 @@
 # Ficha 6 — LETI-129360 · Grupo 7
 
-Verificação local em 13/12/2026, macOS Apple Silicon, Docker Desktop 29.6.1.
-Ramo: `feat/ficha6-documentation`; base analisada `57a771b` (#44).
-O ramo local `master` estava desatualizado; não foi alterado.
-Não foram modificados o código Java, os relatórios das fichas anteriores,
-os ficheiros locais do IDE nem os ficheiros não versionados de outros trabalhos.
+Estado verificado em **20/12/2026**, após o merge do PR #54 em `master`.
+Commit validado: [`aaa1962`](https://github.com/LETI-129763/Battleship2/commit/aaa1962d49a1f09fd2a1419da75bf92b18bcdff2).
+
+A [pipeline integrada 50663051355](https://github.com/LETI-129763/Battleship2/actions/runs/50663051355)
+terminou com sucesso: dependências, compilação, testes, Quality Gate real,
+construção/teste/publicação Docker e geração/publicação do site. O deploy Pages
+terminou às **18:34:51 UTC** (hora de Lisboa nesta data).
+As evidências locais de 13/12/2026 são conservadas abaixo como histórico.
 
 ## Checklist de requisitos e evidências
 
-| Requisito | Estado | Implementação ou evidência |
+| Requisito | Estado em 20/12/2026 | Implementação ou evidência |
 | --- | --- | --- |
-| D.1–D.3 publicação existente | Validado no GitHub | [Execução 48577365626](https://github.com/LETI-129763/Battleship2/actions/runs/48577365626), variável `DOCKERHUB_USERNAME=leti129763`, secret `DOCKERHUB_TOKEN` existente |
-| D.4 execução individual 129360 | Validado localmente | `dockerhub-container.txt`, `dockerhub-registration.json`, `dockerhub-server.log` |
-| D.4 restantes membros | Pendente de cada membro | Repetir comandos no README e guardar evidência individual |
-| E apresentação convertida do README | Implementado e validado localmente | `pom.xml`, `src/site/site.xml`, CSS local, `docs/index.html` |
-| E Javadoc em apidocs | Implementado e validado localmente | `docs/apidocs/index.html`, `javadoc.log` |
-| E relatórios Maven, testes e cobertura | Implementado e validado localmente | `docs/project-reports.html`, `docs/surefire.html`, `docs/jacoco/index.html`, `maven-site.log` |
-| E ligações e HTTP | Validado localmente | `scripts/check-site.py`; HTTP 200 na raiz e em `/apidocs/` num servidor temporário localhost |
-| E preservar apresentação ao gerar Javadoc | Validado localmente | SHA-256 antes/depois idêntico em `index-sha256.txt` |
-| E publicação remota das alterações | Bloqueado até aprovação e configuração | Pages atualmente ativo a partir de `master:/docs`; mudar para GitHub Actions |
-| F.1 Dependabot alerts | Desativado remotamente | API devolveu 403: `Dependabot alerts are disabled for this repository.`; ativação requer proprietária |
-| F.1 atualização automática de dependências | Configuração preparada | `.github/dependabot.yml`; depende da entrada em `master` |
-| F.1 Code Scanning | Configuração preparada, sem análise remota | API devolveu 404 `no analysis found`; `.github/workflows/codeql.yml` |
-| F.1 vulnerabilidades e proposta de correção | Analisado, proposta testada separadamente | `dependencies-trivy.json`, `vulnerabilities.tsv`; ramo `fix/ficha6-dependencies` |
-| F.2 oito etapas sequenciais | Implementado, validado estaticamente | `.github/workflows/completeWorkflow.yaml`; um job sequencial e deploy dependente de sucesso |
-| F.2 dependências, compilação, testes e JAR | Validado localmente | `unit-tests.txt`: 289 testes, zero falhas/erros/ignorados; JAR executável e build Docker |
-| F.2 Sonar e Quality Gate real | Implementado, bloqueado por configuração | Scanner Maven 5.9.0.7382 com `sonar.qualitygate.wait=true`; faltam organização/projeto/token reais |
-| F.2 imagem Docker e smoke test | Validado localmente em arm64 | `docker-build.log`, `built-image-registration.json`, `built-image-server.log` |
-| F.2 publicação multi-arquitetura | Configurada, ainda não executada nesta pipeline | Buildx/QEMU, amd64/arm64; publicação anterior D validada remotamente |
-| F.2 YAML e Actions | Validado estaticamente | 18 YAML analisados com PyYAML; actionlint sem erros nos quatro workflows novos/alterados (`actionlint.txt`, vazio indica sucesso) |
-| F.2 pipeline remota completa | Pendente | Sem push/PR/merge; nenhuma execução nova foi apresentada como concluída |
+| A/B instalação Docker, XAMPP e exercício PHP | Não confirmado nesta revisão | As evidências Docker abaixo não demonstram por si só o exercício XAMPP/Tic-Tac-Toe |
+| C WordPress individual 129360 | Estrutura publicada; recuperação não testada nesta revisão | [Repositório WordPress](https://github.com/LETI-129360/WordPress): `docker-compose.yml`, `db/backup.sql`, `wp-content/` e `README.md` presentes; confirmar que o backup recupera o CV |
+| D.1–D.3 publicação no Docker Hub | Validado remotamente | [Job pipeline aprovado](https://github.com/LETI-129763/Battleship2/actions/runs/50663051355/job/156329898768), imagem pública [leti129763/battleship-game](https://hub.docker.com/r/leti129763/battleship-game) |
+| D.4 execução individual 129360 | Validado localmente em 13/12/2026 | [Contentor](dockerhub-container.txt), [resposta da API](dockerhub-registration.json), [logs](dockerhub-server.log) |
+| D.4 restantes membros | Evidência por confirmar para 113146 e 129763 | Cada membro deve executar a imagem publicada com Docker Desktop e registar a sua evidência individual |
+| E apresentação convertida do README | Publicado | [Site](https://leti-129763.github.io/Battleship2/), `pom.xml`, `src/site/site.xml` e CSS local |
+| E Javadoc em apidocs | Publicado | [Javadoc](https://leti-129763.github.io/Battleship2/apidocs/) |
+| E relatórios Maven, testes e cobertura | Publicado | [Relatórios](https://leti-129763.github.io/Battleship2/project-reports.html), [testes](https://leti-129763.github.io/Battleship2/surefire.html), [JaCoCo](https://leti-129763.github.io/Battleship2/jacoco/index.html) |
+| E ligações e HTTP | Validado | `scripts/check-site.py` aprovado na pipeline; raiz pública respondeu HTTP 200 na verificação de 20/12/2026 |
+| E preservar apresentação ao gerar Javadoc | Validado localmente em 13/12/2026 | SHA-256 antes/depois idêntico em [index-sha256.txt](index-sha256.txt) |
+| E publicação via GitHub Actions | Validado remotamente | [Job deploy aprovado](https://github.com/LETI-129763/Battleship2/actions/runs/50663051355/job/156332621389), após sucesso do job pipeline |
+| F.1 Dependabot alerts e security updates | Ativação por confirmar com a proprietária | Conta consultada sem administração; consulta de ativação devolveu 404 e consulta de alertas abertos devolveu lista vazia. Isto não confirma a ativação dos alertas nem dos security updates |
+| F.1 atualização automática de versões | Configurada e com PRs gerados | `.github/dependabot.yml` em `master`; [PRs Dependabot](https://github.com/LETI-129763/Battleship2/pulls?q=is%3Apr+author%3Aapp%2Fdependabot). Version updates não comprovam a ativação dos alertas |
+| F.1 Code Scanning | Análise remota aprovada | [Execução 50663051408, tentativa 2](https://github.com/LETI-129763/Battleship2/actions/runs/50663051408/attempts/2); resultados CodeQL enviados com sucesso; consulta de alertas abertos devolveu lista vazia |
+| F.1 correção de dependências vulneráveis | Integrada em master | [PR #46](https://github.com/LETI-129763/Battleship2/pull/46): Spring Boot 3.5.16 e Log4j 2.25.5; [evidências antes/depois](../ficha6-security/) |
+| F.2 oito etapas sequenciais | Executado de ponta a ponta | `.github/workflows/completeWorkflow.yaml`; push para `master`, ramo principal deste projeto; deploy depende do sucesso da pipeline |
+| F.2 dependências, compilação, testes e JAR | Validado remotamente | Job pipeline: 289 testes, zero falhas/erros/ignorados; JAR executável gerado |
+| F.2 Sonar e Quality Gate real | Aprovado | [SonarCloud](https://sonarcloud.io/dashboard?id=LETI-129763_Battleship2&branch=master): cobertura no código novo 100% (mínimo 80%); restantes condições aprovadas; `sonar.qualitygate.wait=true` |
+| F.2 importação da cobertura JaCoCo | Corrigida e validada remotamente | [PR #54](https://github.com/LETI-129763/Battleship2/pull/54): scanner lê `${project.reporting.outputDirectory}/jacoco/jacoco.xml`, gerado em `docs/jacoco/jacoco.xml` |
+| F.2 imagem Docker e smoke test | Validado remotamente | Construção local da imagem e `scripts/smoke-test.sh` aprovados antes da publicação |
+| F.2 publicação multi-arquitetura | Validado remotamente | Buildx/QEMU, `linux/amd64` e `linux/arm64`; tags e digest do commit registados abaixo |
+| F.2 YAML e Actions | Validação estática histórica e execução remota aprovadas | [actionlint.txt](actionlint.txt), [correção de referências por SHA](action-pins.md) e pipeline integrada aprovada |
+| F.2 evidência individual | Identificar contribuição de cada aluno | A ficha avalia a pipeline individualmente; associar os PRs/commits e as execuções à contribuição de cada membro |
+| G operação pública e simulação socio-técnica | Bónus; evidências não identificadas nesta revisão | Confirmar alojamento da app, URL, testes entre grupos, dois tickets por aluno no outro grupo e triagem dos tickets recebidos |
 
-## Comandos e resultados
+## Execução remota de referência — 20/12/2026
+
+- [Pipeline integrada e deploy Pages](https://github.com/LETI-129763/Battleship2/actions/runs/50663051355): sucesso no commit `aaa1962d49a1f09fd2a1419da75bf92b18bcdff2`.
+- SonarCloud: relatório JaCoCo importado; Quality Gate aprovado, com 100% de cobertura **no código novo**. Esta percentagem não representa a cobertura global do projeto.
+- Docker Hub: publicadas as tags `leti129763/battleship-game:latest` e `leti129763/battleship-game:sha-aaa1962d49a1f09fd2a1419da75bf92b18bcdff2`, para amd64/arm64.
+- Digest publicado: `sha256:06aa9f3e9a34d82ab45f2674a6eefa18e61c155e757742dc63456f8fdae78208`.
+- Pages: geração Maven/Javadoc, verificação do site, upload e deploy aprovados; [site público](https://leti-129763.github.io/Battleship2/) respondeu HTTP 200.
+- Code Scanning: a primeira tentativa falhou no download do plugin JaCoCo com `429 Too Many Requests` do Maven Central. A tentativa 2 passou e enviou os resultados CodeQL. Não foi necessário alterar código para recuperar esta falha.
+
+As configurações Sonar e Docker e a publicação via Pages estão operacionais,
+conforme esta execução.
+Os PRs [#52](https://github.com/LETI-129763/Battleship2/pull/52),
+[#53](https://github.com/LETI-129763/Battleship2/pull/53) e
+[#54](https://github.com/LETI-129763/Battleship2/pull/54) corrigiram,
+respetivamente, as referências de Actions, os parâmetros Checkstyle e a importação
+JaCoCo. Estes pontos deixaram de estar pendentes.
+
+## Pontos ainda por confirmar ou documentar
+
+1. A proprietária deve confirmar em **Settings → Advanced Security** (ou **Code security and analysis**) que **Dependency graph**, **Dependabot alerts** e **Dependabot security updates** estão ativos. A conta LETI-129360 tem `push`, mas `admin=false` e `maintain=false`; a revisão não comprovou estas definições administrativas.
+2. Os alunos 113146 e 129763 devem confirmar a execução individual D.4 e disponibilizar a respetiva evidência. Ausência de evidência nesta pasta não prova que não tenham executado a imagem.
+3. Cada aluno deve confirmar a entrega individual WordPress, incluindo recuperação do backup e apresentação do CV, e identificar os seus contributos na pipeline. Para LETI-129360 foi verificada apenas a estrutura publicada, sem restaurar o backup nesta revisão.
+4. Confirmar as atividades locais A/B, que não foram verificadas nesta revisão.
+5. Se o grupo pretender o bónus G, disponibilizar a aplicação executável no SnapDeploy, como indicado no enunciado, ligar o URL no README e no Pages, testar a aplicação de outro grupo, submeter pelo menos dois tickets por aluno nesse repositório e registar a triagem dos tickets recebidos. O site de documentação no Pages não executa o servidor do jogo.
+
+## Histórico local — 13/12/2026
+
+Verificação em macOS Apple Silicon, Docker Desktop 29.6.1, no ramo
+`feat/ficha6-documentation`, base `57a771b` (#44). Os logs e digests desta
+secção correspondem à validação local dessa data, não à imagem publicada em 20/12.
 
 ```bash
 docker pull leti129763/battleship-game:latest
@@ -64,63 +100,26 @@ docker stop ficha6-built
 docker rm ficha6-built
 ```
 
-A análise `aquasec/trivy:0.68.2 fs --scanners vuln` do POM encontrou 67 registos:
-38 em Tomcat 10.1.19, vários em Spring Framework/Boot e um em Log4j API.
-É uma análise de dependências declaradas/resolvidas, não uma auditoria da imagem
-nem uma demonstração de explorabilidade. A proposta separada atualiza apenas
-Spring Boot 3.2.4 → 3.5.16 e Log4j 2.25.4 → 2.25.5; passou nos 289 testes,
-no smoke test REST e teve zero registos na repetição do mesmo scanner.
-As evidências da proposta e o texto para revisão estão no ramo de segurança.
-
-## Ações manuais necessárias
-
-A conta LETI-129360 tem `push`, mas `admin=false` e `maintain=false`.
-A proprietária Rebeca deve:
-
-1. No GitHub, **Settings → Advanced Security** (ou **Code security and analysis**),
-   ativar **Dependency graph** e **Dependabot alerts**. Ativar **Dependabot security
-   updates** para propostas corretivas automáticas. Confirmar em **Security →
-   Dependabot**. O ficheiro dependabot.yml configura version updates, não ativa alertas.
-2. Para CodeQL, manter a configuração avançada de `codeql.yml`, sem ativar ao mesmo
-   tempo o Default setup. Após aprovação/merge, executar **Actions → Code Scanning -
-   Java** e verificar **Security → Code scanning**. Se Actions pedir autorização de
-   segurança, permiti-la em Settings → Actions. O workflow requer `security-events: write`.
-3. No SonarQube Cloud, autenticar com GitHub, importar o repositório
-   `LETI-129763/Battleship2` numa organização associada à conta proprietária.
-   Copiar os valores reais de **Organization key** e **Project key** do projeto.
-   Configurar `master` como ramo principal; desativar Automatic Analysis para usar CI.
-   Criar um token com permissão Execute Analysis em **My Account → Security**.
-4. No GitHub **Settings → Secrets and variables → Actions**, adicionar secret
-   `SONAR_TOKEN` e variables `SONAR_ORGANIZATION`, `SONAR_PROJECT_KEY` com esses valores.
-   Não colocar o token no código, PR ou logs. A única secret encontrada inicialmente
-   era `DOCKERHUB_TOKEN`. Não foi possível identificar publicamente um projeto Sonar
-   real: não há configuração no repositório nem check Sonar no commit, e as consultas
-   candidatas públicas deram 404; isto não prova que não exista um projeto privado.
-5. Em **Settings → Pages → Build and deployment → Source**, escolher **GitHub Actions**,
-   preservando o domínio atual. Esta alteração é essencial: o modo atual publica
-   `master:/docs` independentemente do Quality Gate. Confirmar que o environment
-   `github-pages` permite deploy de `master`.
-6. Depois dos merges aprovados, executar a pipeline integrada em `master`. Confirmar
-   o Quality Gate real, as tags/digests no Docker Hub e o deploy no endereço Pages.
-   Se o gate falhar, corrigir os problemas reais; não desativar a verificação.
-
-Os links do site para as alterações só estarão públicos depois de publicação.
-Não foram feitas mudanças administrativas remotas.
+A análise histórica `aquasec/trivy:0.68.2 fs --scanners vuln` do POM encontrou
+67 registos, incluindo Tomcat, Spring e Log4j. A correção Spring Boot
+3.2.4 → 3.5.16 e Log4j 2.25.4 → 2.25.5 passou nos 289 testes e no smoke test REST,
+e teve zero registos na repetição do mesmo scanner. Foi entretanto integrada
+pelo [PR #46](https://github.com/LETI-129763/Battleship2/pull/46).
+As evidências estão em [ficha6-security](../ficha6-security/).
+Esta análise do POM não constitui uma auditoria da imagem nem garante ausência
+de vulnerabilidades futuras.
 
 ## Workflows anteriores
 
 `docker-publish.yml` conserva validação em PR/manual, mas deixou de publicar.
-O workflow Sonar anterior, com placeholders e sem análise, tornou-se uma análise
-manual real com a mesma configuração da pipeline. Os restantes workflows individuais
-foram preservados. Os workflows `maven.yml`, `BuildTest.yml`, `myFlow.yml` continuam
-com triggers `main` e não publicam no `master`; são evidências históricas.
+O workflow Sonar manual usa a mesma configuração real da pipeline integrada.
+Os restantes workflows individuais foram preservados. Os workflows `maven.yml`,
+`BuildTest.yml` e `myFlow.yml` continuam com triggers `main` e não publicam no
+`master`; são evidências históricas. A pipeline integrada usa `master`, que é o
+ramo principal efetivo deste repositório.
 
-A execução Checkstyle 129763 [48577364948](https://github.com/LETI-129763/Battleship2/actions/runs/48577364948)
-falhou por oito parâmetros `show_shots`/`show_legend` em Game e IGame. Não há
-uma dependência entre esse job e a pipeline nova. Uma regra de proteção de ramo
-que exija esse check pode impedir o merge; a colega deve rever isso. Não foi
-alterado o seu código ou workflow.
-
-Actionlint global também identificou Actions v3 antigas em BuildTest e Qodana e
-variáveis shell sem aspas em labels.yml. Estes problemas históricos estão fora
-dos quatro workflows alterados, que passaram na validação específica.
+Os oito parâmetros `show_shots`/`show_legend` anteriormente reportados pelo
+Checkstyle foram corrigidos pelo PR #53. O check de parâmetros passou no commit
+remoto de referência. Os diagnósticos históricos de actionlint constam dos
+ficheiros de evidência datados; a validação remota atual da pipeline integrada
+está ligada nesta checklist.
