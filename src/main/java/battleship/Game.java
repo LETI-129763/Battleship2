@@ -442,9 +442,9 @@ public class Game implements IGame
 	}
 
 	@Override
-	public void printMyBoard(boolean show_shots, boolean show_legend)
+	public void printMyBoard(boolean showShots, boolean showLegend)
 	{
-		printMyBoard(new BoardDisplayOptions(show_shots, show_legend));
+		printMyBoard(new BoardDisplayOptions(showShots, showLegend));
 	}
 
 	@Override
@@ -454,9 +454,9 @@ public class Game implements IGame
 	}
 
 	@Override
-	public void printAlienBoard(boolean show_shots, boolean show_legend)
+	public void printAlienBoard(boolean showShots, boolean showLegend)
 	{
-		printAlienBoard(new BoardDisplayOptions(show_shots, show_legend));
+		printAlienBoard(new BoardDisplayOptions(showShots, showLegend));
 	}
 
 	@Override
