@@ -24,7 +24,7 @@ jobs:
           persist-credentials: false
 
       - name: Enforce method naming conventions
-        uses: dbelyaev/action-checkstyle@31843784e30f5135d3e1c786b73f915e2e2708f2 # v4.5.0
+        uses: dbelyaev/action-checkstyle@216fa9ea95cf52f8e55e9f0bfdd04afcd5923d97 # v4.8.0
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
           checkstyle_config: checkstyle-129360.xml
