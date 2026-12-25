@@ -27,7 +27,7 @@ jobs:
         java-version: '17'
         distribution: 'temurin'
     - name: Restore Maven cache
-      uses: skjolber/maven-cache-github-action@0b98b5b61d850f7546d6b5ad7ddcd49e6694a2d3 # v3.1.1
+      uses: skjolber/maven-cache-github-action@e36fec8031bfb2484d95d3380a6a094c76ffecea # v4.0.1
       with:
         step: restore
     - name: Build with Maven
